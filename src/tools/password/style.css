@@ -1,0 +1,56 @@
+.password-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  width: 100%;
+  margin: 0;
+  padding: 20px 16px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1.588rem; /* 27 */
+  line-height: 1.35;
+  text-align: left;
+  word-break: break-all;
+}
+.password-out .password-group {
+  white-space: nowrap;
+}
+.password-out .ch-digit {
+  color: var(--brand);
+}
+.password-out .ch-symbol {
+  color: var(--warn);
+}
+.password-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 14px;
+}
+.password-length {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.password-length input[type='range'] {
+  flex: 1;
+  min-height: 44px;
+  accent-color: var(--brand);
+}
+.password-length output {
+  min-width: 2.4em;
+  text-align: center;
+}
+.password-readout {
+  margin: 0;
+  padding: 12px 16px 12px 40px;
+  font-size: var(--fs-subhead);
+  line-height: 1.6;
+}
+.password-readout li::marker {
+  color: var(--text-2);
+}
+.password-readout .word-group {
+  margin-top: 8px;
+}
