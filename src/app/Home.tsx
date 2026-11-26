@@ -1,6 +1,15 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
 import { useEffect } from 'preact/hooks';
-import { ClipboardPaste, GripVertical, Search, Settings, Star, X, History } from 'lucide-preact';
+import {
+  ClipboardPaste,
+  ExternalLink,
+  GripVertical,
+  Search,
+  Settings,
+  Star,
+  X,
+  History,
+} from 'lucide-preact';
 import { Screen, Section, Row, ToolTile, EmptyState } from '../ui';
 import { APP_NAME } from './brand';
 import { toolById, toolsInTab } from './registry';
@@ -9,6 +18,9 @@ import { InstallCard } from './InstallCard';
 import { PasteSheet, usePasteDetect } from './PasteSheet';
 import type { SearchHit } from './search';
 import { params, setParams } from './router';
+import { links, loadLinks } from '../tools/links/store';
+import { linkIcon } from '../tools/links/icons';
+import { hostOf } from '../tools/links/logic';
 
 export function Home() {
   const paste = usePasteDetect();
@@ -56,6 +68,7 @@ export function Home() {
           )}
           <InstallCard />
           <Favourites />
+          <QuickLinks />
           <Section header="Helpers">
             <div class="tiles" style={{ padding: '12px', background: 'var(--bg)' }}>
               {toolsInTab('home').map((t) => (
@@ -238,6 +251,52 @@ function Favourites() {
         })}
       </div>
       {editing && <p class="section-footer">Drag the handle to reorder.</p>}
+    </section>
+  );
+}
+
+/** Compact list of the user's Quick links; the full editor lives at #/links. */
+function QuickLinks() {
+  useEffect(() => {
+    loadLinks().catch(() => undefined);
+  }, []);
+  const list = links.value;
+  if (!list) return null;
+  return (
+    <section class="section" aria-labelledby="links-h">
+      <div class="sheet-head" style={{ margin: '0 0 2px' }}>
+        <h2 class="section-header" id="links-h" style={{ margin: '0 16px' }}>
+          Quick links
+        </h2>
+        <a class="btn btn-plain btn-small" href="#/links" aria-label="Edit quick links">
+          Edit
+        </a>
+      </div>
+      <div class="group">
+        {list.length === 0 ? (
+          <Row href="#/links" label="No quick links" detail="Tap to add your portals." />
+        ) : (
+          list.map((l) => {
+            const Icon = linkIcon(l.icon);
+            return (
+              <a
+                key={l.id}
+                class="row"
+                href={l.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${l.name}, opens ${hostOf(l.url)} in a new tab`}
+              >
+                <span class="row-icon" aria-hidden="true">
+                  <Icon size={18} />
+                </span>
+                <span class="row-main">{l.name}</span>
+                <ExternalLink size={16} class="muted" aria-hidden="true" />
+              </a>
+            );
+          })
+        )}
+      </div>
     </section>
   );
 }

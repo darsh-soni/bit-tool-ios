@@ -1,0 +1,49 @@
+.links-name {
+  display: block;
+}
+.links-host {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.links-edit-row {
+  padding-right: 8px;
+  gap: 0;
+}
+.links-edit-main {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: var(--text);
+}
+.links-edit-row .icon-btn:disabled {
+  opacity: 0.3;
+}
+.links-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(48px, 1fr));
+  gap: 8px;
+  padding: 0 4px;
+}
+.links-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--surface);
+  color: var(--text-2);
+}
+.links-icon-btn[aria-pressed='true'] {
+  background: var(--brand);
+  color: var(--on-brand);
+}
