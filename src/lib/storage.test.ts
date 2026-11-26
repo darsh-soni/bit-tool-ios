@@ -12,8 +12,7 @@ import {
 } from './storage';
 
 beforeEach(async () => {
-  await db.favourites.clear();
-  await db.history.clear();
+  await Promise.all(db.tables.map((t) => t.clear()));
 });
 
 describe('favourites', () => {
@@ -60,9 +59,32 @@ describe('backup', () => {
     expect((await listHistory())[0]!.title).toBe('t');
   });
 
+  it('round-trips every table and accepts version 1 files', async () => {
+    await db.links.add({ name: 'Portal', url: 'https://example.com', order: 0 });
+    const b = JSON.parse(JSON.stringify(await exportBackup('x')));
+    expect(b.version).toBe(2);
+    await db.links.clear();
+    await importBackup(b);
+    expect((await db.links.toArray())[0]!.name).toBe('Portal');
+    await importBackup({
+      format: 'bitpocket-backup',
+      version: 1,
+      settings: {},
+      tables: { favourites: [], history: [] },
+    });
+    expect(await db.links.count()).toBe(1); // tables absent from a v1 file are kept
+  });
+
   it('rejects foreign or malformed files', () => {
     expect(() => validateBackup({})).toThrow(/isn't a BIT Pocket backup/);
-    expect(() => validateBackup({ format: 'bitpocket-backup', version: 2 })).toThrow(/version/);
+    expect(() => validateBackup({ format: 'bitpocket-backup', version: 3 })).toThrow(/version/);
+    expect(() =>
+      validateBackup({
+        format: 'bitpocket-backup',
+        version: 2,
+        tables: { favourites: [], history: [], evil: [] },
+      }),
+    ).toThrow(/Unknown table/);
     expect(() =>
       validateBackup({
         format: 'bitpocket-backup',

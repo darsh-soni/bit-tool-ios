@@ -57,9 +57,84 @@ export interface HistoryEntry {
   at: number;
 }
 
+/** Serial capture: a batch is a box, a site visit, a shipment… */
+export interface SerialBatch {
+  id?: number;
+  name: string;
+  /** Shipment / ticket reference used in the JSON manifest. */
+  shipment?: string;
+  created: number;
+  updated: number;
+}
+
+export interface SerialItem {
+  id?: number;
+  batchId: number;
+  serial: string;
+  model: string;
+  mac?: string;
+  notes?: string;
+  /** Downscaled JPEG data URL. */
+  photo?: string;
+  at: number;
+}
+
+export interface TimerSegment {
+  start: number;
+  end?: number;
+}
+
+/** Ticket timer: running when the last segment has no end. */
+export interface TicketTimer {
+  id?: number;
+  ticket: string;
+  notes: string;
+  segments: TimerSegment[];
+  created: number;
+  archived?: boolean;
+}
+
+export interface QuickLink {
+  id?: number;
+  name: string;
+  url: string;
+  icon?: string;
+  order: number;
+}
+
+export interface MessageTemplate {
+  id?: number;
+  name: string;
+  body: string;
+  order: number;
+}
+
+export interface Contact {
+  id?: number;
+  name: string;
+  org?: string;
+  phone: string;
+  notes?: string;
+  order: number;
+}
+
+export interface ScanRecord {
+  id?: number;
+  text: string;
+  format: string;
+  at: number;
+}
+
 class BitPocketDB extends Dexie {
   favourites!: Table<Favourite, string>;
   history!: Table<HistoryEntry, number>;
+  serialBatches!: Table<SerialBatch, number>;
+  serialItems!: Table<SerialItem, number>;
+  timers!: Table<TicketTimer, number>;
+  links!: Table<QuickLink, number>;
+  templates!: Table<MessageTemplate, number>;
+  contacts!: Table<Contact, number>;
+  scans!: Table<ScanRecord, number>;
 
   constructor() {
     super(DB_NAME);
@@ -67,10 +142,33 @@ class BitPocketDB extends Dexie {
       favourites: 'toolId, order',
       history: '++id, at, toolId',
     });
+    this.version(2).stores({
+      serialBatches: '++id, updated',
+      serialItems: '++id, batchId, at',
+      timers: '++id, ticket, created',
+      links: '++id, order',
+      templates: '++id, order',
+      contacts: '++id, order, name',
+      scans: '++id, at',
+    });
   }
 }
 
 export const db = new BitPocketDB();
+
+/** Tables included in backups (everything the user entered). */
+export const BACKUP_TABLES = [
+  'favourites',
+  'history',
+  'serialBatches',
+  'serialItems',
+  'timers',
+  'links',
+  'templates',
+  'contacts',
+  'scans',
+] as const;
+export type BackupTable = (typeof BACKUP_TABLES)[number];
 
 export async function listFavourites(): Promise<string[]> {
   return (await db.favourites.orderBy('order').toArray()).map((f) => f.toolId);
@@ -116,38 +214,48 @@ export const BACKUP_FORMAT = 'bitpocket-backup';
 
 export interface Backup {
   format: typeof BACKUP_FORMAT;
-  version: 1;
+  version: 1 | 2;
   exportedAt: string;
   app: string;
   settings: Record<string, string>;
-  tables: { favourites: Favourite[]; history: HistoryEntry[] };
+  tables: Partial<Record<BackupTable, unknown[]>>;
 }
 
 export async function exportBackup(app: string): Promise<Backup> {
+  const tables: Partial<Record<BackupTable, unknown[]>> = {};
+  for (const t of BACKUP_TABLES) tables[t] = await db.table(t).toArray();
   return {
     format: BACKUP_FORMAT,
-    version: 1,
+    version: 2,
     exportedAt: new Date().toISOString(),
     app,
     settings: allSettings(),
-    tables: { favourites: await db.favourites.toArray(), history: await db.history.toArray() },
+    tables,
   };
 }
 
 export function validateBackup(x: unknown): Backup {
   const b = x as Partial<Backup> | null;
   if (!b || b.format !== BACKUP_FORMAT) throw new Error("This file isn't a BIT Pocket backup.");
-  if (b.version !== 1) throw new Error(`Unsupported backup version ${String(b.version)}.`);
-  const t = b.tables;
+  if (b.version !== 1 && b.version !== 2)
+    throw new Error(`Unsupported backup version ${String(b.version)}.`);
+  const t = b.tables as Record<string, unknown> | undefined;
   if (!t || !Array.isArray(t.favourites) || !Array.isArray(t.history)) {
     throw new Error('The backup is missing its data tables.');
   }
-  for (const f of t.favourites) {
-    if (typeof f?.toolId !== 'string' || typeof f.order !== 'number')
+  for (const [name, rows] of Object.entries(t)) {
+    if (!(BACKUP_TABLES as readonly string[]).includes(name))
+      throw new Error(`Unknown table "${name}".`);
+    if (!Array.isArray(rows) || rows.some((r) => !r || typeof r !== 'object')) {
+      throw new Error(`Table "${name}" is malformed.`);
+    }
+  }
+  for (const f of t.favourites as Favourite[]) {
+    if (typeof f.toolId !== 'string' || typeof f.order !== 'number')
       throw new Error('A favourite entry is malformed.');
   }
-  for (const h of t.history) {
-    if (typeof h?.toolId !== 'string' || typeof h.href !== 'string' || typeof h.at !== 'number') {
+  for (const h of t.history as HistoryEntry[]) {
+    if (typeof h.toolId !== 'string' || typeof h.href !== 'string' || typeof h.at !== 'number') {
       throw new Error('A history entry is malformed.');
     }
   }
@@ -155,15 +263,20 @@ export function validateBackup(x: unknown): Backup {
   return b as Backup;
 }
 
-/** Replace on-device data with the backup's contents. */
+/** Replace on-device data with the backup's contents. Tables missing from the file are kept. */
 export async function importBackup(x: unknown): Promise<void> {
   const b = validateBackup(x);
-  await db.transaction('rw', db.favourites, db.history, async () => {
-    await db.favourites.clear();
-    await db.history.clear();
-    await db.favourites.bulkPut(b.tables.favourites);
-    await db.history.bulkPut(b.tables.history);
-  });
+  const present = BACKUP_TABLES.filter((t) => Array.isArray(b.tables[t]));
+  await db.transaction(
+    'rw',
+    present.map((t) => db.table(t)),
+    async () => {
+      for (const t of present) {
+        await db.table(t).clear();
+        await db.table(t).bulkPut(b.tables[t]!);
+      }
+    },
+  );
   for (const [k, v] of Object.entries(b.settings ?? {})) {
     if (typeof v === 'string') setSetting(k, v);
   }
