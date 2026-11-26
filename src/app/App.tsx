@@ -22,6 +22,19 @@ function SettingsRoute() {
   );
 }
 
+const loadLibraryPage = () => import('./LibraryPage');
+
+/** `#/library/<slug>`: lazy so marked and the page chunks stay out of the initial bundle. */
+function LibraryPageRoute() {
+  const P = useLazy(loadLibraryPage);
+  if (P && !(P instanceof Error)) return <P />;
+  return (
+    <Screen title="Library" back="/library" backLabel="Library">
+      {P instanceof Error ? <EmptyState title="Couldn't open this page" text={P.message} /> : null}
+    </Screen>
+  );
+}
+
 function NotFound({ path }: { path: string }) {
   return (
     <Screen title="Not found" back="/" backLabel="Home">
@@ -38,12 +51,7 @@ function Router() {
   else if (seg === 'network' || seg === 'field' || seg === 'toolbox')
     screen = <TabScreen tab={seg} />;
   else if (seg === 'library' && !sub) screen = <LibraryTab />;
-  else if (seg === 'library')
-    screen = (
-      <Screen title="Library" back="/library">
-        <EmptyState title="Library pages arrive in Phase 1" />
-      </Screen>
-    );
+  else if (seg === 'library') screen = <LibraryPageRoute />;
   else if (seg === 'settings') screen = <SettingsRoute />;
   else {
     const tool = toolById(seg);

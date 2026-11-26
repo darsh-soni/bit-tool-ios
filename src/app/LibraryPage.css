@@ -1,0 +1,149 @@
+/* Library page body (Markdown rendered by libraryRender.ts). */
+.lib-meta {
+  margin: -4px 0 12px;
+}
+.lib-toc {
+  margin: 0 0 8px;
+}
+.lib-toc .chip {
+  min-height: var(--tap);
+}
+.lib-body {
+  font-size: var(--fs-body);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.lib-body :is(h1, h2, h3, h4) {
+  scroll-margin-top: calc(var(--safe-top) + 56px);
+  line-height: 1.2;
+}
+.lib-body h1 {
+  font-size: var(--fs-title);
+  margin: 24px 0 8px;
+}
+.lib-body h2 {
+  font-size: var(--fs-title);
+  font-weight: 600;
+  margin: 28px 0 8px;
+}
+.lib-body h3 {
+  font-size: var(--fs-headline);
+  font-weight: 600;
+  margin: 20px 0 6px;
+}
+.lib-body h4 {
+  font-size: var(--fs-subhead);
+  font-weight: 600;
+  margin: 16px 0 4px;
+}
+.lib-body p,
+.lib-body ul,
+.lib-body ol {
+  margin: 8px 0;
+}
+.lib-body ul,
+.lib-body ol {
+  padding-left: 1.3em;
+}
+.lib-body li {
+  margin: 4px 0;
+}
+.lib-body blockquote {
+  margin: 12px 0;
+  padding: 8px 12px;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 8px 8px 0;
+  background: var(--surface);
+  color: var(--text-2);
+}
+.lib-body blockquote p {
+  margin: 4px 0;
+}
+.lib-body hr {
+  border: 0;
+  border-top: 0.5px solid var(--separator);
+  margin: 24px 0;
+}
+.lib-body :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  font-variant-numeric: tabular-nums slashed-zero;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+
+/* Tables: a card that scrolls sideways on narrow screens. */
+.lib-table {
+  margin: 12px 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.lib-table:focus-visible {
+  outline: 3px solid var(--brand);
+}
+.lib-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-subhead);
+}
+.lib-table th,
+.lib-table td {
+  padding: 8px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+.lib-table th {
+  font-size: var(--fs-footnote);
+  font-weight: 600;
+  color: var(--text-2);
+  white-space: nowrap;
+  background: var(--surface-2);
+}
+.lib-table tr + tr td {
+  border-top: 0.5px solid var(--separator);
+}
+.lib-table td:first-child {
+  white-space: nowrap;
+}
+.lib-table td code {
+  white-space: nowrap;
+}
+
+/* Code blocks with a Copy button. */
+.lib-code {
+  position: relative;
+  margin: 12px 0;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+.lib-code pre {
+  margin: 0;
+  padding: 12px 76px 12px 12px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  font-family: var(--font-mono);
+  font-size: var(--fs-footnote);
+  font-variant-numeric: tabular-nums slashed-zero;
+  line-height: 1.45;
+  min-height: 52px;
+}
+.lib-copy {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--tint-brand);
+  color: var(--brand);
+  font-size: var(--fs-footnote);
+  font-weight: 600;
+}
+.lib-copy:active {
+  opacity: 0.6;
+}
