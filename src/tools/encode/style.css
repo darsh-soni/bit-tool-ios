@@ -1,0 +1,12 @@
+.encode-out {
+  align-items: flex-start;
+}
+.encode-out pre {
+  margin: 4px 0 0;
+  font-size: var(--fs-subhead);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 60vh;
+  overflow: auto;
+  text-align: left;
+}
