@@ -1,0 +1,31 @@
+/* Serial capture */
+.serials-item {
+  padding: 0 8px 0 0;
+  gap: 4px;
+}
+.serials-item-main {
+  flex: 1;
+  min-width: 0;
+}
+.serials-photo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.serials-thumb {
+  width: 4rem;
+  height: 4rem;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.serials-offer {
+  flex-wrap: wrap;
+  background: var(--tint-brand);
+}
+.serials-sheet-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
