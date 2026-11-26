@@ -76,11 +76,7 @@ export function ResultRow({
         <span class="row-label" aria-hidden="true">
           {label}
         </span>
-        <span
-          class={`row-value${mono ? ' mono' : ''}`}
-          aria-hidden="true"
-          style={{ display: 'block' }}
-        >
+        <span class={`row-value${mono ? ' mono' : ''}`} aria-hidden="true">
           {value}
         </span>
       </span>
@@ -112,12 +108,8 @@ export function Row({
     <>
       {icon}
       <span class="row-main">
-        <span style={{ display: 'block' }}>{label}</span>
-        {detail && (
-          <span class="t-footnote muted" style={{ display: 'block' }}>
-            {detail}
-          </span>
-        )}
+        <span>{label}</span>
+        {detail && <span class="t-footnote muted">{detail}</span>}
       </span>
       {trailing && <span class="row-trailing">{trailing}</span>}
     </>
@@ -237,7 +229,7 @@ export function SwitchRow({
   return (
     <label class="row">
       <span class="row-main">
-        <span style={{ display: 'block' }}>{label}</span>
+        <span>{label}</span>
         {detail && <span class="t-footnote muted">{detail}</span>}
       </span>
       <input

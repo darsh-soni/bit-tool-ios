@@ -281,3 +281,19 @@ export async function importBackup(x: unknown): Promise<void> {
     if (typeof v === 'string') setSetting(k, v);
   }
 }
+
+/** Delete every table, every bitpocket: setting and the offline packs cache. */
+export async function eraseAll(): Promise<void> {
+  await Promise.all(db.tables.map((t) => t.clear()));
+  try {
+    const keys: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k?.startsWith(LS_PREFIX)) keys.push(k);
+    }
+    keys.forEach((k) => localStorage.removeItem(k));
+  } catch {
+    /* ignore */
+  }
+  if (typeof caches !== 'undefined') await caches.delete('bitpocket-packs').catch(() => false);
+}

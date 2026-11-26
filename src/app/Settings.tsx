@@ -10,7 +10,7 @@ import {
 } from 'lucide-preact';
 import { Screen, Section, Row, SegmentedControl } from '../ui';
 import { appearance, type Appearance } from './theme';
-import { getSetting, setSetting, exportBackup, importBackup } from '../lib/storage';
+import { getSetting, setSetting, exportBackup, importBackup, eraseAll } from '../lib/storage';
 import { checkForUpdate, swState, VERSION } from './pwa';
 import { toast } from './toast';
 import { APP_NAME, APP_DESCRIPTION, BIT_TOOLS_PORTAL_URL } from './brand';
@@ -82,6 +82,25 @@ export default function Settings() {
       </Section>
 
       <Section
+        header="Erase"
+        footer="Removes favourites, recent results, serial batches, timers, links, templates, contacts, settings and offline packs from this iPhone. Export a backup first if you need it."
+      >
+        <button
+          type="button"
+          class="row"
+          style={{ color: 'var(--fail)' }}
+          onClick={async () => {
+            if (!window.confirm('Erase all BIT Pocket data on this device? This cannot be undone.'))
+              return;
+            await eraseAll();
+            location.reload();
+          }}
+        >
+          <span class="row-main">Erase all data on this device…</span>
+        </button>
+      </Section>
+
+      <Section
         header="About"
         footer="No analytics, no ads, no accounts. Everything you enter stays on this device unless you copy, share or export it."
       >
@@ -117,7 +136,7 @@ function PackRow({ pack }: { pack: Pack }) {
     <div class="row">
       <Package size={20} aria-hidden="true" />
       <span class="row-main">
-        <span style={{ display: 'block' }}>{pack.name}</span>
+        <span>{pack.name}</span>
         <span class="t-footnote muted">
           {pack.detail} ·{' '}
           {size === undefined

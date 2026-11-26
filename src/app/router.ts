@@ -51,6 +51,17 @@ function withTransition(update: () => void) {
   });
 }
 
+/** Scroll positions per history entry so Back returns to where you were. */
+const scrolls = new Map<string, number>();
+let keySeq = 0;
+const newKey = () => `${Date.now().toString(36)}-${keySeq++}`;
+const currentKey = (): string | undefined => (history.state as { key?: string } | null)?.key;
+
+function saveScroll() {
+  const k = currentKey();
+  if (k) scrolls.set(k, window.scrollY);
+}
+
 export function navigate(
   path: string,
   p?: Record<string, string | undefined>,
@@ -58,9 +69,10 @@ export function navigate(
 ) {
   const target = href(path, p);
   withTransition(() => {
-    if (opts.replace) history.replaceState(history.state, '', target);
+    if (opts.replace) history.replaceState({ ...history.state, key: newKey() }, '', target);
     else {
-      history.pushState({ depth: ++depth }, '', target);
+      saveScroll();
+      history.pushState({ depth: ++depth, key: newKey() }, '', target);
     }
     route.value = parseHash(target);
     window.scrollTo(0, 0);
@@ -95,9 +107,22 @@ export function startRouter() {
   window.addEventListener('hashchange', () => {
     route.value = parseHash(location.hash);
   });
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (!currentKey())
+    history.replaceState({ ...history.state, depth: 0, key: newKey() }, '', location.href);
+  window.addEventListener('scroll', saveScroll, { passive: true });
   window.addEventListener('popstate', (e) => {
-    const d = (e.state as { depth?: number } | null)?.depth;
-    depth = typeof d === 'number' ? d : 0;
+    const st = e.state as { depth?: number; key?: string } | null;
+    depth = typeof st?.depth === 'number' ? st.depth : 0;
     route.value = parseHash(location.hash);
+    const y = st?.key ? scrolls.get(st.key) : undefined;
+    // Wait for the new screen (and lazy chunks) to render before restoring.
+    let tries = 0;
+    const restore = () => {
+      if (y === undefined) return window.scrollTo(0, 0);
+      window.scrollTo(0, y);
+      if (Math.abs(window.scrollY - y) > 2 && tries++ < 20) requestAnimationFrame(restore);
+    };
+    requestAnimationFrame(restore);
   });
 }

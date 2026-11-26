@@ -29,7 +29,19 @@ export function TabBar() {
         const Icon = t.icon;
         const active = t.id === current;
         return (
-          <a key={t.id} class="tab" href={`#${t.path}`} aria-current={active ? 'page' : undefined}>
+          <a
+            key={t.id}
+            class="tab"
+            href={`#${t.path}`}
+            aria-current={active ? 'page' : undefined}
+            onClick={(e) => {
+              // Re-tapping the current tab at its root scrolls to the top, like iOS.
+              if (active && route.value.path === t.path) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            }}
+          >
             <Icon size={24} strokeWidth={active ? 2.4 : 1.9} aria-hidden="true" />
             <span>{t.label}</span>
           </a>

@@ -313,8 +313,27 @@ body:has(.actionbar) {
   border-radius: var(--radius-card);
   overflow: hidden;
 }
-.group > * + * {
+.group > * {
+  position: relative;
+}
+/* iOS-style inset hairlines between rows (full width when a row has a leading icon tile). */
+.group > * + *::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 16px;
+  right: 0;
   border-top: 0.5px solid var(--separator);
+  pointer-events: none;
+}
+@media (min-resolution: 2dppx) {
+  .group > * + *::before {
+    border-top-width: 0.33px;
+  }
+}
+.row-main > span,
+.row-main > .block {
+  display: block;
 }
 
 .row {
@@ -608,18 +627,18 @@ input[type='checkbox'][switch] {
   color: var(--on-brand);
 }
 .banner-offline {
-  position: sticky;
-  top: 0;
-  left: auto;
+  /* Compact pill just under the status bar; doesn't push content around. */
+  left: 50%;
   right: auto;
-  margin: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding-top: calc(var(--safe-top) + 6px);
-  background: var(--tint-warn);
+  transform: translateX(-50%);
+  min-height: 30px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: var(--fs-footnote);
+  background: var(--surface);
   color: var(--warn);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 0.25);
+  pointer-events: none;
 }
 
 /* ---------- Toast (just under the Dynamic Island) ---------- */
