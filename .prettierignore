@@ -1,0 +1,9 @@
+dist
+dev-dist
+node_modules
+package-lock.json
+public/icons
+public/splash
+docs/PLAN.md
+playwright-report
+test-results
