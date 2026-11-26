@@ -19,6 +19,7 @@
     "test:watch": "vitest",
     "e2e": "playwright test --trace off",
     "assets": "node scripts/gen-assets.mjs",
+    "packs:oui": "node scripts/build-oui-pack.mjs",
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
