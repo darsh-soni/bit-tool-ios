@@ -1,156 +1,159 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
-import { Camera, CameraOff, Flashlight, ImageUp, Trash } from 'lucide-preact';
+import { useRef, useState } from 'preact/hooks';
+import {
+  ArrowRight,
+  Camera as CameraIcon,
+  CameraOff,
+  ExternalLink,
+  ImageUp,
+  ScanLine,
+  Trash,
+  Wifi,
+} from 'lucide-preact';
 import { ToolScreen } from '../../app/ToolScreen';
-import { Section, ResultRow, EmptyState, Row } from '../../ui';
+import { useParam } from '../../app/params';
 import { recordResult } from '../../app/state';
-import { FORMAT_LABELS, getDetector, type Read } from './engine';
+import { navigate } from '../../app/router';
+import { TOOLS } from '../../app/registry';
+import { suggest } from '../../app/suggest';
+import { toast } from '../../app/toast';
+import { detect } from '../../lib/detect';
+import { db, type ScanRecord } from '../../lib/storage';
+import type { ExportDoc } from '../../lib/export';
+import { EmptyState, ExportButton, ResultRow, Row, Section, SegmentedControl } from '../../ui';
+import { Camera, type StopReason } from './Camera';
+import { cameraError, decodeImage, formatLabel } from './engine';
+import { SCAN_HISTORY_LIMIT, formatWhen, httpUrl, isWifiPayload, redactForHistory } from './logic';
+import { useLive } from './useLive';
+import { setWifiHandoff } from '../wifiqr/handoff';
 
-type Phase = 'idle' | 'loading' | 'scanning' | 'error';
+type Mode = 'single' | 'continuous';
 
-function cameraError(e: unknown): string {
-  const name = e instanceof DOMException ? e.name : '';
-  if (name === 'NotAllowedError' || name === 'SecurityError')
-    return 'Camera access was denied. Allow it in iOS Settings › Apps › Safari › Camera (or tap Allow when asked), then try again. You can also scan a photo instead.';
-  if (name === 'NotFoundError' || name === 'OverconstrainedError')
-    return 'No usable camera was found.';
-  if (name === 'NotReadableError')
-    return 'The camera is busy in another app. Close it and try again.';
-  if (!window.isSecureContext) return 'The camera needs HTTPS.';
-  return `Couldn't start the camera: ${e instanceof Error ? e.message : String(e)}`;
+interface Read {
+  text: string;
+  format: string;
+  at: number;
 }
 
-export default function Scan() {
-  const video = useRef<HTMLVideoElement>(null);
-  const stream = useRef<MediaStream | null>(null);
-  const timer = useRef<number | undefined>(undefined);
-  const file = useRef<HTMLInputElement>(null);
-  const [phase, setPhase] = useState<Phase>('idle');
-  const [message, setMessage] = useState('');
-  const [reads, setReads] = useState<Read[]>([]);
-  const [hit, setHit] = useState(false);
-  const [torch, setTorch] = useState<{ supported: boolean; on: boolean }>({
-    supported: false,
-    on: false,
+async function saveScan(r: Read) {
+  await db.transaction('rw', db.scans, async () => {
+    await db.scans.add({ text: redactForHistory(r.text), format: r.format, at: r.at });
+    const keys = await db.scans.orderBy('at').reverse().primaryKeys();
+    if (keys.length > SCAN_HISTORY_LIMIT) await db.scans.bulkDelete(keys.slice(SCAN_HISTORY_LIMIT));
   });
+}
+
+function OpenIn({ text }: { text: string }) {
+  const url = httpUrl(text);
+  const wifi = isWifiPayload(text);
+  const targets = suggest(detect(text), TOOLS).flatMap((s) =>
+    s.tools
+      .filter((t) => t.tool.available && t.tool.id !== 'scan')
+      .map((t) => ({ ...t, kind: s.label })),
+  );
+  if (!url && !wifi && targets.length === 0) return null;
+  return (
+    <Section header="Open in">
+      {wifi && (
+        <Row
+          icon={<Wifi size={20} aria-hidden="true" />}
+          label="Wi-Fi QR"
+          detail="Show the network name, security and password"
+          trailing={<ArrowRight size={18} aria-hidden="true" />}
+          onClick={() => {
+            setWifiHandoff(text);
+            navigate('/wifiqr');
+          }}
+        />
+      )}
+      {targets.map((t) => {
+        const Icon = t.tool.icon;
+        return (
+          <Row
+            key={t.tool.id}
+            icon={<Icon size={20} aria-hidden="true" />}
+            label={t.tool.name}
+            detail={t.kind}
+            href={t.href}
+            trailing={<ArrowRight size={18} aria-hidden="true" />}
+          />
+        );
+      })}
+      {url && (
+        <Row
+          icon={<ExternalLink size={20} aria-hidden="true" />}
+          label="Open link in Safari"
+          detail={new URL(url).host}
+          href={url}
+        />
+      )}
+    </Section>
+  );
+}
+
+export default function ScanView() {
+  const [modeParam, setMode] = useParam('mode', 'single');
+  const mode: Mode = modeParam === 'continuous' ? 'continuous' : 'single';
+  const [active, setActive] = useState(false);
+  const [latest, setLatest] = useState<Read | null>(null);
+  const [session, setSession] = useState<Read[]>([]);
+  const [message, setMessage] = useState('');
+  const file = useRef<HTMLInputElement>(null);
+  const history = useLive(
+    () => db.scans.orderBy('at').reverse().limit(SCAN_HISTORY_LIMIT).toArray(),
+    [],
+    [] as ScanRecord[],
+  );
 
   const addRead = (text: string, format: string) => {
-    setHit(true);
-    setTimeout(() => setHit(false), 350);
-    setReads((prev) => {
-      if (prev[0]?.text === text && prev[0]?.format === format) return prev; // same code still in view
-      const next = [{ text, format, at: Date.now() }, ...prev.filter((r) => r.text !== text)].slice(
-        0,
-        30,
-      );
-      return next;
+    const r = { text, format, at: Date.now() };
+    setLatest(r);
+    setSession((prev) => [r, ...prev].slice(0, SCAN_HISTORY_LIMIT));
+    void saveScan(r);
+    void recordResult({
+      toolId: 'scan',
+      title: `${formatLabel(format)}: ${isWifiPayload(text) ? 'Wi-Fi network' : text.slice(0, 40)}`,
+      summary: 'Scanner',
+      href: '#/scan',
     });
   };
 
-  const stop = () => {
-    window.clearTimeout(timer.current);
-    stream.current?.getTracks().forEach((t) => t.stop());
-    stream.current = null;
-    if (video.current) video.current.srcObject = null;
-    setTorch({ supported: false, on: false });
-    setPhase('idle');
-  };
-
-  useEffect(() => stop, []);
-
-  const start = async () => {
-    setMessage('');
-    setPhase('loading');
-    try {
-      if (!navigator.mediaDevices?.getUserMedia) throw new Error('This browser has no camera API.');
-      const [detector, s] = await Promise.all([
-        getDetector(),
-        navigator.mediaDevices.getUserMedia({
-          audio: false,
-          video: {
-            facingMode: { ideal: 'environment' },
-            width: { ideal: 1920 },
-            height: { ideal: 1080 },
-          },
-        }),
-      ]);
-      stream.current = s;
-      const v = video.current!;
-      v.srcObject = s;
-      await v.play();
-      const track = s.getVideoTracks()[0];
-      const caps = (track?.getCapabilities?.() ?? {}) as MediaTrackCapabilities & {
-        torch?: boolean;
-      };
-      setTorch({ supported: !!caps.torch, on: false });
-      setPhase('scanning');
-      const tick = async () => {
-        if (!stream.current) return;
-        if (v.readyState >= 2) {
-          try {
-            const codes = await detector.detect(v);
-            for (const c of codes) addRead(c.rawValue, c.format);
-          } catch {
-            /* transient frame errors are normal */
-          }
-        }
-        timer.current = window.setTimeout(tick, 120);
-      };
-      void tick();
-    } catch (e) {
-      stop();
-      setPhase('error');
-      setMessage(
-        e instanceof DOMException || !(e instanceof Error)
-          ? cameraError(e)
-          : e.message.includes('wasm') || e.message.includes('fetch')
-            ? `The scanner engine couldn't load (${e.message}). Open the scanner once while online.`
-            : cameraError(e),
-      );
-    }
-  };
-
-  const toggleTorch = async () => {
-    const track = stream.current?.getVideoTracks()[0];
-    if (!track) return;
-    const on = !torch.on;
-    try {
-      await track.applyConstraints({ advanced: [{ torch: on } as MediaTrackConstraintSet] });
-      setTorch({ supported: true, on });
-    } catch {
-      setTorch({ supported: false, on: false });
-    }
+  const onStop = (reason: StopReason) => {
+    setActive(false);
+    if (reason === 'hidden') setMessage('Camera paused while the app was in the background.');
   };
 
   const scanPhoto = async (f: File) => {
     setMessage('');
     try {
-      const detector = await getDetector();
-      const bmp = await createImageBitmap(f);
-      const codes = await detector.detect(bmp);
-      bmp.close();
+      const codes = await decodeImage(f);
       if (codes.length === 0)
         setMessage(
           'No barcode found in that photo. Try closer, sharper, with the code filling more of the frame.',
         );
-      for (const c of codes) addRead(c.rawValue, c.format);
+      for (const c of codes) addRead(c.text, c.format);
     } catch (e) {
-      setMessage(`Couldn't read that photo: ${e instanceof Error ? e.message : String(e)}`);
+      setMessage(`Couldn't read that photo. ${cameraError(e)}`);
     }
   };
 
-  useEffect(() => {
-    if (reads[0]) {
-      const r = reads[0];
-      void recordResult({
-        toolId: 'scan',
-        title: `${FORMAT_LABELS[r.format] ?? r.format}: ${r.text.slice(0, 40)}`,
-        summary: 'Scanner',
-        href: '#/scan',
-      });
-    }
-  }, [reads[0]?.at]);
+  const clearHistory = async () => {
+    if (!confirm(`Delete all ${history.length} saved scans? This can't be undone.`)) return;
+    await db.scans.clear();
+    setSession([]);
+    toast('Scan history cleared');
+  };
 
-  const scanning = phase === 'scanning';
+  const doc = (): ExportDoc | null => {
+    const reads = session.length ? session : latest ? [latest] : [];
+    if (!reads.length) return null;
+    return {
+      title: reads.length === 1 ? 'Scanned code' : `Scanned codes (${reads.length})`,
+      results: reads.map(
+        (r) => [formatLabel(r.format), redactForHistory(r.text)] as [string, string],
+      ),
+    };
+  };
+
   return (
     <ToolScreen
       id="scan"
@@ -160,8 +163,8 @@ export default function Scan() {
             <ImageUp size={18} aria-hidden="true" />
             Scan photo
           </button>
-          {scanning ? (
-            <button type="button" class="btn btn-primary" onClick={stop}>
+          {active ? (
+            <button type="button" class="btn btn-primary" onClick={() => setActive(false)}>
               <CameraOff size={18} aria-hidden="true" />
               Stop
             </button>
@@ -169,65 +172,60 @@ export default function Scan() {
             <button
               type="button"
               class="btn btn-primary"
-              disabled={phase === 'loading'}
-              onClick={() => void start()}
+              onClick={() => {
+                setMessage('');
+                setActive(true);
+              }}
             >
-              <Camera size={18} aria-hidden="true" />
-              {phase === 'loading' ? 'Starting…' : 'Scan'}
+              <CameraIcon size={18} aria-hidden="true" />
+              Scan
             </button>
           )}
         </>
       }
     >
-      <div class="scan-view" hidden={!scanning && phase !== 'loading'}>
-        <video ref={video} playsInline muted autoplay aria-label="Camera preview" />
-        <div class={`scan-reticle${hit ? ' hit' : ''}`} aria-hidden="true" />
-        <div class="scan-status" aria-live="polite">
-          {phase === 'loading'
-            ? 'Starting camera and loading the scanner engine…'
-            : 'Point at a barcode, QR or Data Matrix'}
-        </div>
-        {torch.supported && (
-          <button
-            type="button"
-            class="icon-btn"
-            style={{
-              position: 'absolute',
-              top: '8px',
-              right: '8px',
-              background: 'rgb(0 0 0 / 0.5)',
-              color: '#fff',
-            }}
-            aria-pressed={torch.on}
-            aria-label={torch.on ? 'Turn torch off' : 'Turn torch on'}
-            onClick={() => void toggleTorch()}
-          >
-            <Flashlight size={22} aria-hidden="true" />
-          </button>
-        )}
+      <div class="pad">
+        <SegmentedControl<Mode>
+          label="Scan mode"
+          options={[
+            { value: 'single', label: 'Single' },
+            { value: 'continuous', label: 'Continuous' },
+          ]}
+          value={mode}
+          onChange={(v) => setMode(v)}
+        />
       </div>
-      {!scanning && phase !== 'loading' && (
+
+      <Camera
+        active={active}
+        continuous={mode === 'continuous'}
+        onRead={addRead}
+        onStop={onStop}
+        hint={
+          mode === 'continuous'
+            ? 'Continuous: each new code is added below'
+            : 'Point at a barcode, QR or Data Matrix'
+        }
+      />
+
+      {!active && !latest && (
         <EmptyState
-          icon={<Camera size={44} aria-hidden="true" />}
-          title={phase === 'error' ? 'Camera unavailable' : 'Scanner (spike)'}
+          icon={<ScanLine size={44} aria-hidden="true" />}
+          title="Scanner"
           text={
-            phase === 'error'
-              ? message
-              : 'Reads QR, Code 128, Code 39, EAN-13 and Data Matrix with the rear camera. Tap Scan below. For tiny serial labels, Scan photo often works better: the Camera app focuses closer.'
+            mode === 'continuous'
+              ? 'Continuous mode keeps scanning and adds each new code. The same code is ignored for a few seconds.'
+              : 'Single mode stops after the first code. Reads QR, Code 128, Code 39, EAN-13 and Data Matrix. For tiny labels, Scan photo often works better: the Camera app focuses closer.'
           }
         />
       )}
-      {phase !== 'error' && message && (
+
+      {message && (
         <p class="section-footer" role="status">
           {message}
         </p>
       )}
-      {scanning && !torch.supported && (
-        <p class="section-footer">
-          Torch control isn't available in Safari on this device. Use Control Centre's flashlight if
-          you need light.
-        </p>
-      )}
+
       <input
         ref={file}
         type="file"
@@ -242,20 +240,53 @@ export default function Scan() {
           (e.currentTarget as HTMLInputElement).value = '';
         }}
       />
-      {reads.length > 0 && (
-        <Section header={`Decoded (${reads.length})`}>
-          {reads.map((r) => (
+
+      {latest && (
+        <>
+          <Section
+            header="Result"
+            footer={
+              isWifiPayload(latest.text)
+                ? "Wi-Fi passwords aren't kept in scan history."
+                : undefined
+            }
+          >
+            <ResultRow label={formatLabel(latest.format)} value={latest.text} />
+          </Section>
+          <OpenIn text={latest.text} />
+          <div class="pad">
+            <ExportButton doc={doc} label={session.length > 1 ? 'Copy scans' : 'Copy scan'} />
+          </div>
+        </>
+      )}
+
+      {history.length > 0 && (
+        <Section
+          header={
+            <span
+              style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}
+            >
+              <span>History ({history.length})</span>
+              <button
+                type="button"
+                class="btn btn-plain btn-small"
+                onClick={() => void clearHistory()}
+                aria-label="Clear scan history"
+              >
+                <Trash size={18} aria-hidden="true" />
+                Clear
+              </button>
+            </span>
+          }
+          footer={`Last ${SCAN_HISTORY_LIMIT} scans, kept on this device only.`}
+        >
+          {history.map((r) => (
             <ResultRow
-              key={`${r.format}:${r.text}`}
-              label={FORMAT_LABELS[r.format] ?? r.format}
+              key={r.id}
+              label={`${formatLabel(r.format)} · ${formatWhen(r.at)}`}
               value={r.text}
             />
           ))}
-          <Row
-            icon={<Trash size={20} aria-hidden="true" />}
-            label="Clear list"
-            onClick={() => setReads([])}
-          />
         </Section>
       )}
     </ToolScreen>

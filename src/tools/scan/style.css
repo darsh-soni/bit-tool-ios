@@ -1,0 +1,44 @@
+/* Scanner overlays (the preview frame itself is .scan-view in the global stylesheet). */
+.scan-torch {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgb(0 0 0 / 0.5);
+  color: #fff;
+  border-radius: 999px;
+}
+.scan-torch[aria-pressed='true'] {
+  background: var(--bit-green);
+}
+.scan-tick {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgb(40 167 69 / 0.28);
+  pointer-events: none;
+  animation: scan-tick 450ms var(--ease, ease-out);
+}
+.scan-tick svg {
+  padding: 10px;
+  border-radius: 50%;
+  background: var(--bit-green);
+}
+@keyframes scan-tick {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.scan-error {
+  color: var(--fail);
+}
+.scan-open {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px 16px;
+}

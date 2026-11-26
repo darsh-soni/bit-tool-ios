@@ -7,9 +7,9 @@ const meta: ToolMeta = {
   aliases: ['barcode', 'qr', 'serial', 'data matrix', 'code 128', 'camera'],
   tab: 'field',
   icon: ScanLine,
-  summary: 'Barcodes, QR and Data Matrix',
+  summary: 'Barcodes, QR and Data Matrix, with history',
   offline: true,
-  phase: 0,
+  phase: 1,
   detects: [],
   order: 1,
 };
