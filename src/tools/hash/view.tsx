@@ -57,7 +57,16 @@ async function hashFile(
 }
 
 export default function HashView() {
-  const [q, setQ] = useParam('q');
+  // Text is kept in memory only: a deep-link `q` is read once, then removed from the URL so
+  // whatever was hashed doesn't linger in browser history.
+  const [qParam] = useParam('q');
+  const [q, setQ] = useState(qParam);
+  useEffect(() => {
+    if (qParam) {
+      setQ(qParam);
+      updateParams({ q: undefined });
+    }
+  }, [qParam]);
   const [algParam] = useParam('alg', 'SHA-256');
   const alg: Algorithm = isAlgorithm(algParam) ? algParam : 'SHA-256';
   const [mode, setMode] = useState<Mode>('text');
