@@ -71,7 +71,14 @@ export const ENDPOINTS: Endpoint[] = [
     name: 'Microsoft tenant (OpenID config)',
     provider: 'Microsoft Entra',
     url: `https://login.microsoftonline.com/${SAMPLE_DOMAIN}/v2.0/.well-known/openid-configuration`,
-    usedBy: 'Tenant lookup (Phase 2)',
+    usedBy: 'Microsoft tenant lookup',
+  },
+  {
+    id: 'ms-realm',
+    name: 'Microsoft user realm',
+    provider: 'Microsoft Entra',
+    url: `https://login.microsoftonline.com/getuserrealm.srf?login=user@${SAMPLE_DOMAIN}&json=1`,
+    usedBy: 'Microsoft tenant lookup (federation)',
   },
   {
     id: 'cf-speed',
