@@ -17,13 +17,20 @@ const NAVY = '#002E62';
 mkdirSync(join(pub, 'icons'), { recursive: true });
 mkdirSync(join(pub, 'splash'), { recursive: true });
 
-const icon = (size) => sharp(svg, { density: 384 }).resize(size, size).flatten({ background: NAVY });
+const icon = (size) =>
+  sharp(svg, { density: 384 }).resize(size, size).flatten({ background: NAVY });
 
 async function main() {
   console.log(`Source: ${source.replace(root + '/', '')}`);
-  await icon(180).png().toFile(join(pub, 'icons', 'apple-touch-icon.png'));
-  await icon(192).png().toFile(join(pub, 'icons', 'icon-192.png'));
-  await icon(512).png().toFile(join(pub, 'icons', 'icon-512.png'));
+  await icon(180)
+    .png()
+    .toFile(join(pub, 'icons', 'apple-touch-icon.png'));
+  await icon(192)
+    .png()
+    .toFile(join(pub, 'icons', 'icon-192.png'));
+  await icon(512)
+    .png()
+    .toFile(join(pub, 'icons', 'icon-512.png'));
   // Maskable: shrink the artwork into the 80% safe zone on a navy field.
   const inner = await icon(410).png().toBuffer();
   await sharp({ create: { width: 512, height: 512, channels: 4, background: NAVY } })

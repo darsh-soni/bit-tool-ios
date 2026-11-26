@@ -6,7 +6,9 @@ const ok = (body: string, status = 200) =>
 
 describe('fetcher', () => {
   it('returns data, status, provider and latency', async () => {
-    const r = await fetchJson<{ a: number }>('Test', 'https://x.test/', { fetchImpl: ok('{"a":1}') });
+    const r = await fetchJson<{ a: number }>('Test', 'https://x.test/', {
+      fetchImpl: ok('{"a":1}'),
+    });
     expect(r.data).toEqual({ a: 1 });
     expect(r.status).toBe(200);
     expect(r.provider).toBe('Test');
@@ -20,7 +22,9 @@ describe('fetcher', () => {
   });
 
   it('maps HTTP errors', async () => {
-    const e = await fetchText('RDAP', 'https://x.test/', { fetchImpl: ok('nope', 404) }).catch((x) => x);
+    const e = await fetchText('RDAP', 'https://x.test/', { fetchImpl: ok('nope', 404) }).catch(
+      (x) => x,
+    );
     expect(e).toBeInstanceOf(FetchError);
     expect(e).toMatchObject({ kind: 'http', status: 404 });
     expect(e.message).toContain('RDAP');
@@ -30,11 +34,15 @@ describe('fetcher', () => {
     const fetchImpl = (async () => {
       throw new TypeError('Load failed');
     }) as unknown as typeof fetch;
-    await expect(fetchText('ipify', 'https://x.test/', { fetchImpl })).rejects.toMatchObject({ kind: 'network' });
+    await expect(fetchText('ipify', 'https://x.test/', { fetchImpl })).rejects.toMatchObject({
+      kind: 'network',
+    });
   });
 
   it('maps parse errors', async () => {
-    await expect(fetchJson('Google DNS', 'https://x.test/', { fetchImpl: ok('<html>') })).rejects.toMatchObject({
+    await expect(
+      fetchJson('Google DNS', 'https://x.test/', { fetchImpl: ok('<html>') }),
+    ).rejects.toMatchObject({
       kind: 'parse',
     });
   });
@@ -45,7 +53,9 @@ describe('fetcher', () => {
     })) as unknown as typeof fetch;
 
   it('times out', async () => {
-    await expect(fetchText('Slow', 'https://x.test/', { fetchImpl: hang, timeoutMs: 20 })).rejects.toMatchObject({
+    await expect(
+      fetchText('Slow', 'https://x.test/', { fetchImpl: hang, timeoutMs: 20 }),
+    ).rejects.toMatchObject({
       kind: 'timeout',
     });
   });

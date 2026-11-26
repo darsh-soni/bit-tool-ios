@@ -12,7 +12,15 @@ const STATUS_META = {
 } as const;
 
 /** Icon + word + optional one-line fix. Never colour alone. */
-export function StatusPill({ status, label, fix }: { status: Status; label?: string; fix?: string }) {
+export function StatusPill({
+  status,
+  label,
+  fix,
+}: {
+  status: Status;
+  label?: string;
+  fix?: string;
+}) {
   const m = STATUS_META[status];
   const Icon = m.icon;
   return (

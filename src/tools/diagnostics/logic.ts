@@ -145,11 +145,22 @@ export async function probe(ep: Endpoint, opts: ProbeOptions = {}): Promise<Prob
         };
       case 'timeout':
       case 'aborted':
-        return { id: ep.id, verdict: 'fail', reachable: false, cors: null, ms: ms(), note: err.message };
+        return {
+          id: ep.id,
+          verdict: 'fail',
+          reachable: false,
+          cors: null,
+          ms: ms(),
+          note: err.message,
+        };
       default: {
         // Distinguish "blocked by CORS" from "unreachable" with an opaque no-cors request.
         try {
-          await (opts.fetchImpl ?? fetch)(ep.url, { mode: 'no-cors', cache: 'no-store', credentials: 'omit' });
+          await (opts.fetchImpl ?? fetch)(ep.url, {
+            mode: 'no-cors',
+            cache: 'no-store',
+            credentials: 'omit',
+          });
           return {
             id: ep.id,
             verdict: 'warn',

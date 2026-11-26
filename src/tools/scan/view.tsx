@@ -11,8 +11,10 @@ function cameraError(e: unknown): string {
   const name = e instanceof DOMException ? e.name : '';
   if (name === 'NotAllowedError' || name === 'SecurityError')
     return 'Camera access was denied. Allow it in iOS Settings › Apps › Safari › Camera (or tap Allow when asked), then try again. You can also scan a photo instead.';
-  if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'No usable camera was found.';
-  if (name === 'NotReadableError') return 'The camera is busy in another app. Close it and try again.';
+  if (name === 'NotFoundError' || name === 'OverconstrainedError')
+    return 'No usable camera was found.';
+  if (name === 'NotReadableError')
+    return 'The camera is busy in another app. Close it and try again.';
   if (!window.isSecureContext) return 'The camera needs HTTPS.';
   return `Couldn't start the camera: ${e instanceof Error ? e.message : String(e)}`;
 }
@@ -26,14 +28,20 @@ export default function Scan() {
   const [message, setMessage] = useState('');
   const [reads, setReads] = useState<Read[]>([]);
   const [hit, setHit] = useState(false);
-  const [torch, setTorch] = useState<{ supported: boolean; on: boolean }>({ supported: false, on: false });
+  const [torch, setTorch] = useState<{ supported: boolean; on: boolean }>({
+    supported: false,
+    on: false,
+  });
 
   const addRead = (text: string, format: string) => {
     setHit(true);
     setTimeout(() => setHit(false), 350);
     setReads((prev) => {
       if (prev[0]?.text === text && prev[0]?.format === format) return prev; // same code still in view
-      const next = [{ text, format, at: Date.now() }, ...prev.filter((r) => r.text !== text)].slice(0, 30);
+      const next = [{ text, format, at: Date.now() }, ...prev.filter((r) => r.text !== text)].slice(
+        0,
+        30,
+      );
       return next;
     });
   };
@@ -58,7 +66,11 @@ export default function Scan() {
         getDetector(),
         navigator.mediaDevices.getUserMedia({
           audio: false,
-          video: { facingMode: { ideal: 'environment' }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+          video: {
+            facingMode: { ideal: 'environment' },
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
+          },
         }),
       ]);
       stream.current = s;
@@ -66,7 +78,9 @@ export default function Scan() {
       v.srcObject = s;
       await v.play();
       const track = s.getVideoTracks()[0];
-      const caps = (track?.getCapabilities?.() ?? {}) as MediaTrackCapabilities & { torch?: boolean };
+      const caps = (track?.getCapabilities?.() ?? {}) as MediaTrackCapabilities & {
+        torch?: boolean;
+      };
       setTorch({ supported: !!caps.torch, on: false });
       setPhase('scanning');
       const tick = async () => {
@@ -85,7 +99,13 @@ export default function Scan() {
     } catch (e) {
       stop();
       setPhase('error');
-      setMessage(e instanceof DOMException || !(e instanceof Error) ? cameraError(e) : e.message.includes('wasm') || e.message.includes('fetch') ? `The scanner engine couldn't load (${e.message}). Open the scanner once while online.` : cameraError(e));
+      setMessage(
+        e instanceof DOMException || !(e instanceof Error)
+          ? cameraError(e)
+          : e.message.includes('wasm') || e.message.includes('fetch')
+            ? `The scanner engine couldn't load (${e.message}). Open the scanner once while online.`
+            : cameraError(e),
+      );
     }
   };
 
@@ -108,7 +128,10 @@ export default function Scan() {
       const bmp = await createImageBitmap(f);
       const codes = await detector.detect(bmp);
       bmp.close();
-      if (codes.length === 0) setMessage('No barcode found in that photo. Try closer, sharper, with the code filling more of the frame.');
+      if (codes.length === 0)
+        setMessage(
+          'No barcode found in that photo. Try closer, sharper, with the code filling more of the frame.',
+        );
       for (const c of codes) addRead(c.rawValue, c.format);
     } catch (e) {
       setMessage(`Couldn't read that photo: ${e instanceof Error ? e.message : String(e)}`);
@@ -143,7 +166,12 @@ export default function Scan() {
               Stop
             </button>
           ) : (
-            <button type="button" class="btn btn-primary" disabled={phase === 'loading'} onClick={() => void start()}>
+            <button
+              type="button"
+              class="btn btn-primary"
+              disabled={phase === 'loading'}
+              onClick={() => void start()}
+            >
               <Camera size={18} aria-hidden="true" />
               {phase === 'loading' ? 'Starting…' : 'Scan'}
             </button>
@@ -155,13 +183,21 @@ export default function Scan() {
         <video ref={video} playsInline muted autoplay aria-label="Camera preview" />
         <div class={`scan-reticle${hit ? ' hit' : ''}`} aria-hidden="true" />
         <div class="scan-status" aria-live="polite">
-          {phase === 'loading' ? 'Starting camera and loading the scanner engine…' : 'Point at a barcode, QR or Data Matrix'}
+          {phase === 'loading'
+            ? 'Starting camera and loading the scanner engine…'
+            : 'Point at a barcode, QR or Data Matrix'}
         </div>
         {torch.supported && (
           <button
             type="button"
             class="icon-btn"
-            style={{ position: 'absolute', top: '8px', right: '8px', background: 'rgb(0 0 0 / 0.5)', color: '#fff' }}
+            style={{
+              position: 'absolute',
+              top: '8px',
+              right: '8px',
+              background: 'rgb(0 0 0 / 0.5)',
+              color: '#fff',
+            }}
             aria-pressed={torch.on}
             aria-label={torch.on ? 'Turn torch off' : 'Turn torch on'}
             onClick={() => void toggleTorch()}
@@ -181,9 +217,16 @@ export default function Scan() {
           }
         />
       )}
-      {phase !== 'error' && message && <p class="section-footer" role="status">{message}</p>}
+      {phase !== 'error' && message && (
+        <p class="section-footer" role="status">
+          {message}
+        </p>
+      )}
       {scanning && !torch.supported && (
-        <p class="section-footer">Torch control isn't available in Safari on this device. Use Control Centre's flashlight if you need light.</p>
+        <p class="section-footer">
+          Torch control isn't available in Safari on this device. Use Control Centre's flashlight if
+          you need light.
+        </p>
       )}
       <input
         ref={file}
@@ -202,9 +245,17 @@ export default function Scan() {
       {reads.length > 0 && (
         <Section header={`Decoded (${reads.length})`}>
           {reads.map((r) => (
-            <ResultRow key={`${r.format}:${r.text}`} label={FORMAT_LABELS[r.format] ?? r.format} value={r.text} />
+            <ResultRow
+              key={`${r.format}:${r.text}`}
+              label={FORMAT_LABELS[r.format] ?? r.format}
+              value={r.text}
+            />
           ))}
-          <Row icon={<Trash size={20} aria-hidden="true" />} label="Clear list" onClick={() => setReads([])} />
+          <Row
+            icon={<Trash size={20} aria-hidden="true" />}
+            label="Clear list"
+            onClick={() => setReads([])}
+          />
         </Section>
       )}
     </ToolScreen>

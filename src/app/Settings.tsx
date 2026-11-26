@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { Download, ExternalLink, RefreshCw, Stethoscope, Upload, Package, HardDrive } from 'lucide-preact';
+import {
+  Download,
+  ExternalLink,
+  RefreshCw,
+  Stethoscope,
+  Upload,
+  Package,
+  HardDrive,
+} from 'lucide-preact';
 import { Screen, Section, Row, SegmentedControl } from '../ui';
 import { appearance, type Appearance } from './theme';
 import { getSetting, setSetting, exportBackup, importBackup } from '../lib/storage';
@@ -11,7 +19,9 @@ import { loadUserData } from './state';
 import type { ResolverId } from '../lib/doh';
 
 export default function Settings() {
-  const [resolver, setResolver] = useState<ResolverId>(getSetting('resolver') === 'google' ? 'google' : 'cloudflare');
+  const [resolver, setResolver] = useState<ResolverId>(
+    getSetting('resolver') === 'google' ? 'google' : 'cloudflare',
+  );
   return (
     <Screen title="Settings" back="/" backLabel="Home">
       <Section header="Appearance" footer="System follows your iPhone's Light/Dark setting.">
@@ -95,7 +105,13 @@ function PackRow({ pack }: { pack: Pack }) {
   const refresh = () => void packSize(pack).then(setSize, () => setSize(null));
   useEffect(refresh, [pack]);
   if (!pack.url) {
-    return <Row icon={<Package size={20} aria-hidden="true" />} label={pack.name} detail={`${pack.detail} · arrives in Phase ${pack.phase}`} />;
+    return (
+      <Row
+        icon={<Package size={20} aria-hidden="true" />}
+        label={pack.name}
+        detail={`${pack.detail} · arrives in Phase ${pack.phase}`}
+      />
+    );
   }
   return (
     <div class="row">
@@ -103,7 +119,12 @@ function PackRow({ pack }: { pack: Pack }) {
       <span class="row-main">
         <span style={{ display: 'block' }}>{pack.name}</span>
         <span class="t-footnote muted">
-          {pack.detail} · {size === undefined ? 'checking…' : size === null ? 'not downloaded' : `saved, ${formatBytes(size)}`}
+          {pack.detail} ·{' '}
+          {size === undefined
+            ? 'checking…'
+            : size === null
+              ? 'not downloaded'
+              : `saved, ${formatBytes(size)}`}
         </span>
       </span>
       {size ? (
@@ -163,13 +184,27 @@ function StorageSection() {
         label="Used on this device"
         trailing={
           <span class="mono">
-            {est?.usage !== undefined ? `${formatBytes(est.usage)}${est.quota ? ` of ${formatBytes(est.quota)}` : ''}` : supported ? '…' : 'unknown'}
+            {est?.usage !== undefined
+              ? `${formatBytes(est.usage)}${est.quota ? ` of ${formatBytes(est.quota)}` : ''}`
+              : supported
+                ? '…'
+                : 'unknown'}
           </span>
         }
       />
       <Row
         label="Persistent storage"
-        trailing={<span>{persisted === null ? (supported ? 'unknown' : 'not supported') : persisted ? 'On' : 'Off'}</span>}
+        trailing={
+          <span>
+            {persisted === null
+              ? supported
+                ? 'unknown'
+                : 'not supported'
+              : persisted
+                ? 'On'
+                : 'Off'}
+          </span>
+        }
       />
       {supported && navigator.storage.persist && !persisted && (
         <Row
@@ -177,7 +212,12 @@ function StorageSection() {
           onClick={async () => {
             const ok = await navigator.storage.persist().catch(() => false);
             setPersisted(ok);
-            toast(ok ? 'Storage is now persistent' : 'iOS declined. Install to the Home Screen and try again.', 4000);
+            toast(
+              ok
+                ? 'Storage is now persistent'
+                : 'iOS declined. Install to the Home Screen and try again.',
+              4000,
+            );
           }}
         />
       )}
@@ -217,9 +257,22 @@ function BackupSection() {
     }
   };
   return (
-    <Section header="Backup" footer="Backups are plain JSON (favourites, recent results, settings). They never contain passwords.">
-      <Row icon={<Upload size={20} aria-hidden="true" />} label="Export backup" detail="Share sheet, or download" onClick={doExport} />
-      <Row icon={<Download size={20} aria-hidden="true" />} label="Restore from file…" detail="Replaces data on this device" onClick={() => file.current?.click()} />
+    <Section
+      header="Backup"
+      footer="Backups are plain JSON (favourites, recent results, settings). They never contain passwords."
+    >
+      <Row
+        icon={<Upload size={20} aria-hidden="true" />}
+        label="Export backup"
+        detail="Share sheet, or download"
+        onClick={doExport}
+      />
+      <Row
+        icon={<Download size={20} aria-hidden="true" />}
+        label="Restore from file…"
+        detail="Replaces data on this device"
+        onClick={() => file.current?.click()}
+      />
       <input
         ref={file}
         type="file"

@@ -27,10 +27,17 @@ describe('parseIPv4', () => {
     ['192.0.2.1', [192, 0, 2, 1]],
   ])('parses %s', (s, v) => expect(parseIPv4(s)).toEqual(v));
 
-  it.each(['256.1.1.1', '1.2.3', '1.2.3.4.5', '01.2.3.4', '1.2.3.-4', 'a.b.c.d', '', '1..2.3', ' 1.2.3.4'])(
-    'rejects %j',
-    (s) => expect(parseIPv4(s)).toBeNull(),
-  );
+  it.each([
+    '256.1.1.1',
+    '1.2.3',
+    '1.2.3.4.5',
+    '01.2.3.4',
+    '1.2.3.-4',
+    'a.b.c.d',
+    '',
+    '1..2.3',
+    ' 1.2.3.4',
+  ])('rejects %j', (s) => expect(parseIPv4(s)).toBeNull());
 });
 
 describe('maskToPrefix', () => {
@@ -43,8 +50,9 @@ describe('maskToPrefix', () => {
     ['128.0.0.0', 1],
   ])('%s -> /%i', (m, p) => expect(maskToPrefix(m)).toBe(p));
 
-  it.each(['255.0.255.0', '255.255.255.1', '0.255.255.255', 'x'])('rejects non-contiguous %s', (m) =>
-    expect(maskToPrefix(m)).toBeNull(),
+  it.each(['255.0.255.0', '255.255.255.1', '0.255.255.255', 'x'])(
+    'rejects non-contiguous %s',
+    (m) => expect(maskToPrefix(m)).toBeNull(),
   );
 });
 
@@ -89,10 +97,19 @@ describe('normaliseDomain', () => {
     ['bücher.example', 'xn--bcher-kva.example'],
   ])('%s -> %s', (s, v) => expect(normaliseDomain(s)).toBe(v));
 
-  it.each(['localhost', 'example', '-bad.com', 'bad-.com', 'a..com', 'exa mple.com', 'report.pdf', 'script.ps1', 'example.c', 'example.123', `${'a'.repeat(64)}.com`])(
-    'rejects %s',
-    (s) => expect(normaliseDomain(s)).toBeNull(),
-  );
+  it.each([
+    'localhost',
+    'example',
+    '-bad.com',
+    'bad-.com',
+    'a..com',
+    'exa mple.com',
+    'report.pdf',
+    'script.ps1',
+    'example.c',
+    'example.123',
+    `${'a'.repeat(64)}.com`,
+  ])('rejects %s', (s) => expect(normaliseDomain(s)).toBeNull());
 
   it('accepts a long but legal name and rejects > 253 chars', () => {
     const label = 'a'.repeat(63);
@@ -109,10 +126,14 @@ describe('normaliseEmail', () => {
     ['Jane Doe <jane@example.net>', 'jane@example.net'],
   ])('%s -> %s', (s, v) => expect(normaliseEmail(s)).toBe(v));
 
-  it.each(['@example.com', 'user@', 'user@localhost', 'us er@example.com', '.user@example.com', 'a..b@example.com'])(
-    'rejects %s',
-    (s) => expect(normaliseEmail(s)).toBeNull(),
-  );
+  it.each([
+    '@example.com',
+    'user@',
+    'user@localhost',
+    'us er@example.com',
+    '.user@example.com',
+    'a..b@example.com',
+  ])('rejects %s', (s) => expect(normaliseEmail(s)).toBeNull());
 });
 
 describe('normaliseMac', () => {
@@ -123,10 +144,13 @@ describe('normaliseMac', () => {
     ['AABBCCDDEEFF', 'aa:bb:cc:dd:ee:ff'],
   ])('%s -> %s', (s, v) => expect(normaliseMac(s)).toBe(v));
 
-  it.each(['aa:bb:cc:dd:ee', 'aa:bb-cc:dd:ee:ff', 'gg:bb:cc:dd:ee:ff', 'aabbccddeef', 'aabb.ccdd.eef'])(
-    'rejects %s',
-    (s) => expect(normaliseMac(s)).toBeNull(),
-  );
+  it.each([
+    'aa:bb:cc:dd:ee',
+    'aa:bb-cc:dd:ee:ff',
+    'gg:bb:cc:dd:ee:ff',
+    'aabbccddeef',
+    'aabb.ccdd.eef',
+  ])('rejects %s', (s) => expect(normaliseMac(s)).toBeNull());
 });
 
 describe('normaliseGuid', () => {
@@ -157,8 +181,14 @@ describe('detect', () => {
   });
 
   it('domain from URL', () => {
-    expect(first('https://www.example.com/path?q=1')).toMatchObject({ kind: 'domain', value: 'www.example.com' });
-    expect(first('www.example.com/login')).toMatchObject({ kind: 'domain', value: 'www.example.com' });
+    expect(first('https://www.example.com/path?q=1')).toMatchObject({
+      kind: 'domain',
+      value: 'www.example.com',
+    });
+    expect(first('www.example.com/login')).toMatchObject({
+      kind: 'domain',
+      value: 'www.example.com',
+    });
     expect(first('http://192.0.2.10:8080/')).toMatchObject({ kind: 'ipv4', value: '192.0.2.10' });
     expect(first('https://[2001:db8::1]/')).toMatchObject({ kind: 'ipv6', value: '2001:db8::1' });
   });
@@ -181,8 +211,14 @@ describe('detect', () => {
 
   it('CIDR', () => {
     expect(first('10.0.0.0/8')).toEqual({ kind: 'cidr', value: '10.0.0.0/8' });
-    expect(first('192.168.1.10 255.255.255.0')).toMatchObject({ kind: 'cidr', value: '192.168.1.10/24' });
-    expect(first('192.168.1.10/255.255.254.0')).toMatchObject({ kind: 'cidr', value: '192.168.1.10/23' });
+    expect(first('192.168.1.10 255.255.255.0')).toMatchObject({
+      kind: 'cidr',
+      value: '192.168.1.10/24',
+    });
+    expect(first('192.168.1.10/255.255.254.0')).toMatchObject({
+      kind: 'cidr',
+      value: '192.168.1.10/23',
+    });
     expect(first('2001:db8::/32')).toEqual({ kind: 'cidr', value: '2001:db8::/32' });
     expect(kinds('10.0.0.0/33')).not.toContain('cidr');
     expect(kinds('10.0.0.0/8')).toEqual(['cidr']);
@@ -212,7 +248,10 @@ describe('detect', () => {
 
   it('Base64 text and binary', () => {
     expect(first('SGVsbG8gd29ybGQ=')).toMatchObject({ kind: 'base64', hint: '“Hello world”' });
-    expect(first('SGVsbG8g\nd29ybGQ=')).toMatchObject({ kind: 'base64', value: 'SGVsbG8gd29ybGQ=' });
+    expect(first('SGVsbG8g\nd29ybGQ=')).toMatchObject({
+      kind: 'base64',
+      value: 'SGVsbG8gd29ybGQ=',
+    });
     expect(first('MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA')).toMatchObject({ kind: 'base64' });
     // Plain words that happen to be valid Base64 are not claimed.
     expect(kinds('Abcd1234')).toEqual([]);
@@ -233,8 +272,14 @@ describe('detect', () => {
   });
 
   it('Unix time in seconds and milliseconds', () => {
-    expect(first('1700000000')).toMatchObject({ kind: 'unixtime', hint: '2023-11-14T22:13:20.000Z (seconds)' });
-    expect(first('1700000000000')).toMatchObject({ kind: 'unixtime', hint: '2023-11-14T22:13:20.000Z (milliseconds)' });
+    expect(first('1700000000')).toMatchObject({
+      kind: 'unixtime',
+      hint: '2023-11-14T22:13:20.000Z (seconds)',
+    });
+    expect(first('1700000000000')).toMatchObject({
+      kind: 'unixtime',
+      hint: '2023-11-14T22:13:20.000Z (milliseconds)',
+    });
     expect(kinds('123456789')).toEqual([]); // 1973: outside the plausible range
     expect(kinds('99999999999999')).toEqual([]);
   });

@@ -1,7 +1,9 @@
 /** Runtime facts about the device and how the app is running. */
 export function isStandalone(): boolean {
   const nav = navigator as Navigator & { standalone?: boolean };
-  return nav.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches === true;
+  return (
+    nav.standalone === true || window.matchMedia?.('(display-mode: standalone)').matches === true
+  );
 }
 
 export interface IOSInfo {

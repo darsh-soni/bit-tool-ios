@@ -3,7 +3,10 @@ import { parseIPv4, parseIPv6 } from './detect';
 
 export type ResolverId = 'cloudflare' | 'google';
 
-export const RESOLVERS: Record<ResolverId, { name: string; url: (n: string, t: string) => string; headers?: Record<string, string> }> = {
+export const RESOLVERS: Record<
+  ResolverId,
+  { name: string; url: (n: string, t: string) => string; headers?: Record<string, string> }
+> = {
   cloudflare: {
     name: 'Cloudflare DNS',
     url: (n, t) => `https://cloudflare-dns.com/dns-query?name=${encodeURIComponent(n)}&type=${t}`,
@@ -91,7 +94,9 @@ export function parseDoh(json: unknown): DohResult {
 
 /** TXT data arrives as one or more quoted strings; join them into the record value. */
 export function txtValue(data: string): string {
-  const parts = [...data.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]!.replace(/\\(.)/g, '$1'));
+  const parts = [...data.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((m) =>
+    m[1]!.replace(/\\(.)/g, '$1'),
+  );
   return parts.length ? parts.join('') : data;
 }
 
@@ -114,6 +119,9 @@ export async function dohQuery(
   opts: FetchOptions = {},
 ): Promise<FetchResult<DohResult>> {
   const r = RESOLVERS[resolver];
-  const res = await fetchJson<unknown>(r.name, r.url(name, type), { ...opts, headers: { ...r.headers, ...opts.headers } });
+  const res = await fetchJson<unknown>(r.name, r.url(name, type), {
+    ...opts,
+    headers: { ...r.headers, ...opts.headers },
+  });
   return { ...res, data: parseDoh(res.data) };
 }

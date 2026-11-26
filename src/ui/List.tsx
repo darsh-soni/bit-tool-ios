@@ -76,7 +76,11 @@ export function ResultRow({
         <span class="row-label" aria-hidden="true">
           {label}
         </span>
-        <span class={`row-value${mono ? ' mono' : ''}`} aria-hidden="true" style={{ display: 'block' }}>
+        <span
+          class={`row-value${mono ? ' mono' : ''}`}
+          aria-hidden="true"
+          style={{ display: 'block' }}
+        >
           {value}
         </span>
       </span>
@@ -203,7 +207,12 @@ export function InputRow({
           />
         )}
         {paste && (
-          <button type="button" class="btn btn-secondary btn-small" onClick={doPaste} aria-label={`Paste into ${label}`}>
+          <button
+            type="button"
+            class="btn btn-secondary btn-small"
+            onClick={doPaste}
+            aria-label={`Paste into ${label}`}
+          >
             <ClipboardPaste size={20} aria-hidden="true" />
           </button>
         )}

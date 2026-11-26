@@ -36,10 +36,19 @@ function ComingSoon({ tool }: { tool: Tool }) {
       />
       <Section>
         <Row
-          icon={tool.offline ? <Wifi size={20} aria-hidden="true" /> : <WifiOff size={20} aria-hidden="true" />}
+          icon={
+            tool.offline ? (
+              <Wifi size={20} aria-hidden="true" />
+            ) : (
+              <WifiOff size={20} aria-hidden="true" />
+            )
+          }
           label={tool.offline ? 'Works offline' : 'Needs a connection (live lookup)'}
         />
-        <Row icon={<Hourglass size={20} aria-hidden="true" />} label="You can already add it to favourites." />
+        <Row
+          icon={<Hourglass size={20} aria-hidden="true" />}
+          label="You can already add it to favourites."
+        />
       </Section>
     </ToolScreen>
   );

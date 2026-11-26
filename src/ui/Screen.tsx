@@ -17,7 +17,15 @@ interface ScreenProps {
   children: ComponentChildren;
 }
 
-export function Screen({ title, back, backLabel = 'Back', actions, large = true, actionBar, children }: ScreenProps) {
+export function Screen({
+  title,
+  back,
+  backLabel = 'Back',
+  actions,
+  large = true,
+  actionBar,
+  children,
+}: ScreenProps) {
   const sentinel = useRef<HTMLDivElement>(null);
   const [collapsed, setCollapsed] = useState(!large);
 
@@ -37,7 +45,12 @@ export function Screen({ title, back, backLabel = 'Back', actions, large = true,
         <div class="topbar-row">
           <div class="topbar-left">
             {back !== undefined && (
-              <button type="button" class="icon-btn" onClick={() => goBack(back)} aria-label={backLabel}>
+              <button
+                type="button"
+                class="icon-btn"
+                onClick={() => goBack(back)}
+                aria-label={backLabel}
+              >
                 <ChevronLeft size={26} aria-hidden="true" />
                 <span class="t-body">{backLabel}</span>
               </button>

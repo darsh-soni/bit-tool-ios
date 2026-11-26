@@ -6,7 +6,9 @@ import { APP_NAME } from './brand';
 
 /** Shown only in the browser (not when running as a Home Screen web app). */
 export function InstallCard() {
-  const [hidden, setHidden] = useState(() => isStandalone() || getSetting('install-dismissed') === '1');
+  const [hidden, setHidden] = useState(
+    () => isStandalone() || getSetting('install-dismissed') === '1',
+  );
   if (hidden) return null;
   return (
     <section class="section" aria-labelledby="install-h">
@@ -32,11 +34,13 @@ export function InstallCard() {
         </p>
         <ol class="t-subhead">
           <li>
-            In Safari, tap <Share size={16} class="inline-icon" aria-label="Share" /> Share (on iOS 26 it may be under
-            the <Ellipsis size={16} class="inline-icon" aria-label="More" /> button).
+            In Safari, tap <Share size={16} class="inline-icon" aria-label="Share" /> Share (on iOS
+            26 it may be under the <Ellipsis size={16} class="inline-icon" aria-label="More" />{' '}
+            button).
           </li>
           <li>
-            Choose <SquarePlus size={16} class="inline-icon" aria-hidden="true" /> <strong>Add to Home Screen</strong>.
+            Choose <SquarePlus size={16} class="inline-icon" aria-hidden="true" />{' '}
+            <strong>Add to Home Screen</strong>.
           </li>
           <li>
             Make sure <strong>Open as Web App</strong> is on, then tap <strong>Add</strong>.

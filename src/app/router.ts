@@ -51,7 +51,11 @@ function withTransition(update: () => void) {
   });
 }
 
-export function navigate(path: string, p?: Record<string, string | undefined>, opts: { replace?: boolean } = {}) {
+export function navigate(
+  path: string,
+  p?: Record<string, string | undefined>,
+  opts: { replace?: boolean } = {},
+) {
   const target = href(path, p);
   withTransition(() => {
     if (opts.replace) history.replaceState(history.state, '', target);
@@ -80,7 +84,8 @@ export function goBack(fallback: string) {
 export function startRouter() {
   // Route in-app hash links through navigate() for view transitions and Back tracking.
   document.addEventListener('click', (e) => {
-    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)
+      return;
     const a = (e.target as Element | null)?.closest?.('a[href^="#/"]');
     if (!a || a.getAttribute('target')) return;
     e.preventDefault();

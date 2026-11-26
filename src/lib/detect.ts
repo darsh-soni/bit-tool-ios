@@ -123,7 +123,7 @@ export function formatIPv6(groups: number[]): string {
   // Find the longest run (length >= 2) of zero groups.
   let bestStart = -1;
   let bestLen = 0;
-  for (let i = 0; i < 8; ) {
+  for (let i = 0; i < 8;) {
     if (groups[i] === 0) {
       let j = i;
       while (j < 8 && groups[j] === 0) j++;
@@ -419,7 +419,8 @@ export function detect(input: string): Detection[] {
   const ipMask = /^(\S+)[\s/]+(\d+\.\d+\.\d+\.\d+)$/.exec(s);
   if (ipMask && isIPv4(ipMask[1]!)) {
     const prefix = maskToPrefix(ipMask[2]!);
-    if (prefix !== null) add({ kind: 'cidr', value: `${ipMask[1]}/${prefix}`, hint: `mask ${ipMask[2]}` });
+    if (prefix !== null)
+      add({ kind: 'cidr', value: `${ipMask[1]}/${prefix}`, hint: `mask ${ipMask[2]}` });
     return out;
   }
   if (/\s/.test(s) && !/^Bearer\s/.test(s) && !/<[^>]+@[^>]+>$/.test(s)) {
@@ -460,7 +461,8 @@ export function detect(input: string): Detection[] {
       const host = hostFromUrl(s);
       if (host) {
         if (isIPv4(host)) add({ kind: 'ipv4', value: host, hint: 'from URL' });
-        else if (isIPv6(host)) add({ kind: 'ipv6', value: formatIPv6(parseIPv6(host)!), hint: 'from URL' });
+        else if (isIPv6(host))
+          add({ kind: 'ipv6', value: formatIPv6(parseIPv6(host)!), hint: 'from URL' });
         else {
           const d = normaliseDomain(host);
           if (d) add({ kind: 'domain', value: d, hint: 'from URL' });
@@ -469,7 +471,11 @@ export function detect(input: string): Detection[] {
     }
   }
 
-  if (!out.some((o) => o.kind === 'jwt' || o.kind === 'guid' || o.kind === 'mac' || o.kind === 'unixtime')) {
+  if (
+    !out.some(
+      (o) => o.kind === 'jwt' || o.kind === 'guid' || o.kind === 'mac' || o.kind === 'unixtime',
+    )
+  ) {
     add(detectBase64(s));
   }
   return out;

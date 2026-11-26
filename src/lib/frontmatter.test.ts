@@ -6,7 +6,11 @@ describe('parseFrontmatter', () => {
     const p = parseFrontmatter(
       '---\ntitle: Ports and protocols\npack: network\ntags: [ports, "tcp", udp]\n---\n# Common ports\n\n## Mail\ntext',
     );
-    expect(p.data).toEqual({ title: 'Ports and protocols', pack: 'network', tags: ['ports', 'tcp', 'udp'] });
+    expect(p.data).toEqual({
+      title: 'Ports and protocols',
+      pack: 'network',
+      tags: ['ports', 'tcp', 'udp'],
+    });
     expect(p.headings).toEqual(['Common ports', 'Mail']);
     expect(p.body.startsWith('# Common ports')).toBe(true);
   });

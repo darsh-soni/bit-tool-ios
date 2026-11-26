@@ -451,6 +451,8 @@ input[type='checkbox'][switch] {
 
 /* ---------- Segmented control ---------- */
 .segmented {
+  flex: 1;
+  width: 100%;
   display: flex;
   padding: 2px;
   border-radius: 9px;

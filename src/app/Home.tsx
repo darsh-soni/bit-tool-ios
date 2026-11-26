@@ -40,7 +40,9 @@ export function Home() {
           autocorrect="off"
           spellcheck={false}
           enterKeyHint="search"
-          onInput={(e) => setParams({ s: (e.currentTarget as HTMLInputElement).value || undefined })}
+          onInput={(e) =>
+            setParams({ s: (e.currentTarget as HTMLInputElement).value || undefined })
+          }
         />
       </div>
       {query.trim() ? (
@@ -79,7 +81,8 @@ function SearchResults({ query }: { query: string }) {
     };
   }, [query]);
   if (!hits) return null;
-  if (hits.length === 0) return <EmptyState title="No matches" text={`Nothing matches “${query}”.`} />;
+  if (hits.length === 0)
+    return <EmptyState title="No matches" text={`Nothing matches “${query}”.`} />;
   return (
     <Section header="Results">
       {hits.map((h) => {
@@ -97,7 +100,13 @@ function SearchResults({ query }: { query: string }) {
               )
             }
             label={h.title}
-            detail={h.type === 'library' ? `Library · ${h.summary}` : h.available ? h.summary : `${h.summary} · coming soon`}
+            detail={
+              h.type === 'library'
+                ? `Library · ${h.summary}`
+                : h.available
+                  ? h.summary
+                  : `${h.summary} · coming soon`
+            }
           />
         );
       })}
@@ -184,7 +193,10 @@ function Favourites() {
               <Icon size={18} />
             </span>
           );
-          if (!editing) return <Row key={t.id} href={`#/${t.id}`} icon={icon} label={t.name} detail={t.summary} />;
+          if (!editing)
+            return (
+              <Row key={t.id} href={`#/${t.id}`} icon={icon} label={t.name} detail={t.summary} />
+            );
           return (
             <div
               key={t.id}
@@ -246,7 +258,11 @@ function Recent() {
       </div>
       <div class="group">
         {items.length === 0 ? (
-          <Row icon={<History size={20} aria-hidden="true" />} label="Nothing yet" detail="Your last 20 results appear here." />
+          <Row
+            icon={<History size={20} aria-hidden="true" />}
+            label="Nothing yet"
+            detail="Your last 20 results appear here."
+          />
         ) : (
           items.map((h) => (
             <Row

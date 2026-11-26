@@ -20,7 +20,12 @@ export function formatDate(d: Date): string {
 
 const pairsText = (p: Pairs, indent = '') => p.map(([k, v]) => `${indent}${k}: ${v}`).join('\n');
 const resultsText = (r: Pairs | string, indent = '') =>
-  typeof r === 'string' ? r.split('\n').map((l) => indent + l).join('\n') : pairsText(r, indent);
+  typeof r === 'string'
+    ? r
+        .split('\n')
+        .map((l) => indent + l)
+        .join('\n')
+    : pairsText(r, indent);
 
 /** Compact note for a PSA ticket: one header line, then the facts. */
 export function formatTicketNote(doc: ExportDoc): string {
@@ -34,7 +39,11 @@ export function formatTicketNote(doc: ExportDoc): string {
 
 /** Titled section for pasting into an ITGlue document. */
 export function formatITGlueNote(doc: ExportDoc): string {
-  const out = [doc.title, '='.repeat(Math.min(doc.title.length, 60)), `Date: ${formatDate(doc.date ?? new Date())}`];
+  const out = [
+    doc.title,
+    '='.repeat(Math.min(doc.title.length, 60)),
+    `Date: ${formatDate(doc.date ?? new Date())}`,
+  ];
   if (doc.inputs?.length) out.push('', 'Inputs', pairsText(doc.inputs, '  '));
   out.push('', 'Results', resultsText(doc.results, '  '));
   if (doc.provider) out.push('', `Source: ${doc.provider}`);

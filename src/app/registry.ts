@@ -46,7 +46,8 @@ export function buildRegistry(
   for (const [path, mod] of Object.entries(m)) {
     const meta = mod.default;
     const folder = path.split('/').slice(-2, -1)[0];
-    if (folder !== meta.id) throw new Error(`Tool folder "${folder}" must match meta id "${meta.id}"`);
+    if (folder !== meta.id)
+      throw new Error(`Tool folder "${folder}" must match meta id "${meta.id}"`);
     if (RESERVED.has(meta.id)) throw new Error(`Tool id "${meta.id}" is reserved`);
     const load = v[path.replace(/meta\.ts$/, 'view.tsx')];
     tools.push({ ...meta, available: !!load, load });

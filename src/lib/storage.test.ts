@@ -32,7 +32,13 @@ describe('favourites', () => {
 describe('history', () => {
   it('keeps the newest 20 and de-duplicates by href', async () => {
     for (let i = 0; i < 25; i++) {
-      await addHistory({ toolId: 'dns', title: `q${i}`, summary: '', href: `#/dns?d=${i}`, at: 1000 + i });
+      await addHistory({
+        toolId: 'dns',
+        title: `q${i}`,
+        summary: '',
+        href: `#/dns?d=${i}`,
+        at: 1000 + i,
+      });
     }
     await addHistory({ toolId: 'dns', title: 'again', summary: '', href: '#/dns?d=24', at: 5000 });
     const h = await listHistory();
@@ -58,7 +64,11 @@ describe('backup', () => {
     expect(() => validateBackup({})).toThrow(/isn't a BIT Pocket backup/);
     expect(() => validateBackup({ format: 'bitpocket-backup', version: 2 })).toThrow(/version/);
     expect(() =>
-      validateBackup({ format: 'bitpocket-backup', version: 1, tables: { favourites: [{}], history: [] } }),
+      validateBackup({
+        format: 'bitpocket-backup',
+        version: 1,
+        tables: { favourites: [{}], history: [] },
+      }),
     ).toThrow(/favourite/);
   });
 });

@@ -5,7 +5,9 @@ const cache = new Map<unknown, ComponentType>();
 
 /** Load a lazy chunk's default export; null while loading, Error on failure. */
 export function useLazy(loader: (() => Promise<{ default: ComponentType }>) | undefined) {
-  const [state, setState] = useState<ComponentType | Error | null>(() => (loader && cache.get(loader)) || null);
+  const [state, setState] = useState<ComponentType | Error | null>(
+    () => (loader && cache.get(loader)) || null,
+  );
   useEffect(() => {
     if (!loader) return;
     const hit = cache.get(loader);

@@ -14,7 +14,8 @@ export function suggest(detections: Detection[], tools: Tool[]): Suggestion[] {
   for (const d of detections) {
     const kinds: { kind: InputKind; value: string }[] = [{ kind: d.kind, value: d.value }];
     // Email addresses also feed domain tools with the domain part.
-    if (d.kind === 'email') kinds.push({ kind: 'domain', value: d.value.slice(d.value.lastIndexOf('@') + 1) });
+    if (d.kind === 'email')
+      kinds.push({ kind: 'domain', value: d.value.slice(d.value.lastIndexOf('@') + 1) });
     const seen = new Set<string>();
     const matches: Suggestion['tools'] = [];
     for (const k of kinds) {

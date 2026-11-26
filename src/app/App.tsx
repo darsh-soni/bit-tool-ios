@@ -13,7 +13,13 @@ const loadSettings = () => import('./Settings');
 
 function SettingsRoute() {
   const S = useLazy(loadSettings);
-  return S && !(S instanceof Error) ? <S /> : <Screen title="Settings" back="/">{null}</Screen>;
+  return S && !(S instanceof Error) ? (
+    <S />
+  ) : (
+    <Screen title="Settings" back="/">
+      {null}
+    </Screen>
+  );
 }
 
 function NotFound({ path }: { path: string }) {
@@ -29,7 +35,8 @@ function Router() {
   const [, seg = '', sub] = path.split('/');
   let screen;
   if (seg === '') screen = <Home />;
-  else if (seg === 'network' || seg === 'field' || seg === 'toolbox') screen = <TabScreen tab={seg} />;
+  else if (seg === 'network' || seg === 'field' || seg === 'toolbox')
+    screen = <TabScreen tab={seg} />;
   else if (seg === 'library' && !sub) screen = <LibraryTab />;
   else if (seg === 'library')
     screen = (

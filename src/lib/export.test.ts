@@ -14,7 +14,9 @@ describe('export', () => {
       date,
     });
     expect(t.split('\n')[0]).toMatch(/^\[DNS lookup\] 2026-11-26 09:05/);
-    expect(t).toContain('Domain: example.com\nMX: 10 mail.example.com\nSource: Cloudflare DNS\nNotes: checked');
+    expect(t).toContain(
+      'Domain: example.com\nMX: 10 mail.example.com\nSource: Cloudflare DNS\nNotes: checked',
+    );
   });
 
   it('formats an ITGlue note with sections', () => {

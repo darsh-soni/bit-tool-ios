@@ -13,7 +13,8 @@ type State =
 
 export function usePasteDetect() {
   const [state, setState] = useState<State>({ step: 'closed' });
-  const run = (text: string) => setState({ step: 'results', text, suggestions: suggest(detect(text), TOOLS) });
+  const run = (text: string) =>
+    setState({ step: 'results', text, suggestions: suggest(detect(text), TOOLS) });
   const start = async () => {
     const r = await readClipboard();
     if (r.ok) run(r.text);
@@ -39,7 +40,9 @@ export function PasteSheet({ ctl }: { ctl: ReturnType<typeof usePasteDetect> }) 
     <BottomSheet open={state.step !== 'closed'} onClose={close} title="Paste & detect">
       {state.step === 'manual' && (
         <>
-          <p class="t-subhead muted">{state.reason} Paste the text below instead (long-press, then Paste).</p>
+          <p class="t-subhead muted">
+            {state.reason} Paste the text below instead (long-press, then Paste).
+          </p>
           <div class="group">
             <div class="input-row">
               <label class="input-label" for="paste-manual">
@@ -70,7 +73,10 @@ export function PasteSheet({ ctl }: { ctl: ReturnType<typeof usePasteDetect> }) 
       )}
       {state.step === 'results' && (
         <>
-          <p class="t-footnote muted mono" style={{ margin: '4px 0 0', maxHeight: '3.2em', overflow: 'hidden' }}>
+          <p
+            class="t-footnote muted mono"
+            style={{ margin: '4px 0 0', maxHeight: '3.2em', overflow: 'hidden' }}
+          >
             {state.text.length > 140 ? `${state.text.slice(0, 140)}…` : state.text}
           </p>
           {state.suggestions.length === 0 ? (
@@ -81,9 +87,15 @@ export function PasteSheet({ ctl }: { ctl: ReturnType<typeof usePasteDetect> }) 
             />
           ) : (
             state.suggestions.map((s, i) => (
-              <Section key={i} header={`${s.label}${s.detection.hint ? ` · ${s.detection.hint}` : ''}`}>
+              <Section
+                key={i}
+                header={`${s.label}${s.detection.hint ? ` · ${s.detection.hint}` : ''}`}
+              >
                 {s.tools.length === 0 ? (
-                  <Row label="No tool for this yet" detail="Email header analysis arrives in Phase 2." />
+                  <Row
+                    label="No tool for this yet"
+                    detail="Email header analysis arrives in Phase 2."
+                  />
                 ) : (
                   s.tools.map(({ tool, href }) => {
                     const Icon = tool.icon;
@@ -97,7 +109,13 @@ export function PasteSheet({ ctl }: { ctl: ReturnType<typeof usePasteDetect> }) 
                           </span>
                         }
                         label={tool.name}
-                        detail={tool.available ? <span class="mono">{s.detection.value.slice(0, 60)}</span> : `Coming in Phase ${tool.phase}`}
+                        detail={
+                          tool.available ? (
+                            <span class="mono">{s.detection.value.slice(0, 60)}</span>
+                          ) : (
+                            `Coming in Phase ${tool.phase}`
+                          )
+                        }
                       />
                     );
                   })
@@ -105,7 +123,12 @@ export function PasteSheet({ ctl }: { ctl: ReturnType<typeof usePasteDetect> }) 
               </Section>
             ))
           )}
-          <button type="button" class="btn btn-plain btn-block" style={{ marginTop: '12px' }} onClick={() => setState({ step: 'manual', reason: 'Try different text.' })}>
+          <button
+            type="button"
+            class="btn btn-plain btn-block"
+            style={{ marginTop: '12px' }}
+            onClick={() => setState({ step: 'manual', reason: 'Try different text.' })}
+          >
             <ClipboardPaste size={18} aria-hidden="true" /> Type or paste something else
           </button>
         </>

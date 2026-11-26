@@ -15,11 +15,19 @@ describe('parseIOS', () => {
   });
 
   it('handles Home Screen web apps (no Version token)', () => {
-    const ua = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
-    expect(parseIOS(ua)).toMatchObject({ isIOS: true, uaOS: '18.6', safari: undefined, estimate: '18.6' });
+    const ua =
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148';
+    expect(parseIOS(ua)).toMatchObject({
+      isIOS: true,
+      uaOS: '18.6',
+      safari: undefined,
+      estimate: '18.6',
+    });
   });
 
   it('is not iOS on desktop', () => {
-    expect(parseIOS('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140 Safari/537.36').isIOS).toBe(false);
+    expect(
+      parseIOS('Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/140 Safari/537.36').isIOS,
+    ).toBe(false);
   });
 });

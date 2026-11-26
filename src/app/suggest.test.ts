@@ -19,7 +19,18 @@ describe('suggest', () => {
   });
 
   it('maps every detectable kind except headers to at least one tool', () => {
-    const samples = ['example.com', 'a@example.com', '192.0.2.1', '2001:db8::1', '10.0.0.0/8', 'aa:bb:cc:dd:ee:ff', 'SGVsbG8gd29ybGQ=', 'a%20b', '3f2504e0-4f89-11d3-9a0c-0305e82c3301', '1700000000'];
+    const samples = [
+      'example.com',
+      'a@example.com',
+      '192.0.2.1',
+      '2001:db8::1',
+      '10.0.0.0/8',
+      'aa:bb:cc:dd:ee:ff',
+      'SGVsbG8gd29ybGQ=',
+      'a%20b',
+      '3f2504e0-4f89-11d3-9a0c-0305e82c3301',
+      '1700000000',
+    ];
     for (const s of samples) {
       const [first] = suggest(detect(s), TOOLS);
       expect(first?.tools.length, s).toBeGreaterThan(0);

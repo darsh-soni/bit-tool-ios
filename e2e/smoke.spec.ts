@@ -31,12 +31,21 @@ test('primary action sits in the bottom half, targets are at least 44 pt', async
 
 test('tabs navigate and show the registry tiles', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('navigation', { name: 'Tabs' }).getByRole('link', { name: 'Network' }).click();
+  await page
+    .getByRole('navigation', { name: 'Tabs' })
+    .getByRole('link', { name: 'Network' })
+    .click();
   await expect(page.getByRole('heading', { level: 1, name: 'Network' })).toBeVisible();
   await expect(page.getByRole('link', { name: /DNS lookup/ })).toBeVisible();
-  await page.getByRole('navigation', { name: 'Tabs' }).getByRole('link', { name: 'Toolbox' }).click();
+  await page
+    .getByRole('navigation', { name: 'Tabs' })
+    .getByRole('link', { name: 'Toolbox' })
+    .click();
   await expect(page.getByRole('link', { name: /Diagnostics/ })).toBeVisible();
-  await page.getByRole('navigation', { name: 'Tabs' }).getByRole('link', { name: 'Library' }).click();
+  await page
+    .getByRole('navigation', { name: 'Tabs' })
+    .getByRole('link', { name: 'Library' })
+    .click();
   await expect(page.getByText('Library packs arrive in Phase 1')).toBeVisible();
 });
 
@@ -50,7 +59,7 @@ test('Paste & detect suggests tools with the input prefilled', async ({ page }) 
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
-      value: { readText: async () => 'user@bercell.com', writeText: async () => {} },
+      value: { readText: async () => 'user@example.com', writeText: async () => {} },
     });
   });
   await page.goto('./');
@@ -58,11 +67,13 @@ test('Paste & detect suggests tools with the input prefilled', async ({ page }) 
   const sheet = page.getByRole('dialog', { name: 'Paste & detect' });
   await expect(sheet.getByRole('heading', { name: /Email address/ })).toBeVisible();
   await sheet.getByRole('link', { name: /DNS lookup/ }).click();
-  await expect(page).toHaveURL(/#\/dns\?d=bercell\.com$/);
+  await expect(page).toHaveURL(/#\/dns\?d=example\.com$/);
   await expect(page.getByRole('heading', { level: 1, name: 'DNS lookup' })).toBeVisible();
 });
 
-test('Paste & detect falls back to manual entry when the clipboard is blocked', async ({ page }) => {
+test('Paste & detect falls back to manual entry when the clipboard is blocked', async ({
+  page,
+}) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', {
       configurable: true,
@@ -86,7 +97,11 @@ test('favourites: star a tool, it appears on Home', async ({ page }) => {
   await page.getByRole('button', { name: 'Add to favourites' }).click();
   await expect(page.getByRole('button', { name: 'Remove from favourites' })).toBeVisible();
   await page.getByRole('navigation', { name: 'Tabs' }).getByRole('link', { name: 'Home' }).click();
-  await expect(page.getByRole('region', { name: 'Favourites' }).getByRole('link', { name: /Subnet calculator/ })).toBeVisible();
+  await expect(
+    page
+      .getByRole('region', { name: 'Favourites' })
+      .getByRole('link', { name: /Subnet calculator/ }),
+  ).toBeVisible();
 });
 
 test('settings: appearance override and version', async ({ page }) => {
@@ -107,7 +122,9 @@ test('diagnostics deep link probes every service', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'Diagnostics' })).toBeVisible();
   const services = page.getByRole('region', { name: 'Live services' });
   await expect(services.getByText('OK', { exact: true })).toHaveCount(9);
-  await expect(page.getByRole('region', { name: 'This device' }).getByText('Running standalone')).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'This device' }).getByText('Running standalone'),
+  ).toBeVisible();
   await expect(page.getByRole('button', { name: 'Copy report' })).toBeEnabled();
   await expectNoErrors(errors);
 });

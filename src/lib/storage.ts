@@ -95,7 +95,9 @@ export async function listHistory(): Promise<HistoryEntry[]> {
 }
 
 /** Record a result; identical href replaces the older entry; keeps the newest 20. */
-export async function addHistory(entry: Omit<HistoryEntry, 'id' | 'at'> & { at?: number }): Promise<void> {
+export async function addHistory(
+  entry: Omit<HistoryEntry, 'id' | 'at'> & { at?: number },
+): Promise<void> {
   await db.transaction('rw', db.history, async () => {
     await db.history.filter((h) => h.href === entry.href).delete();
     await db.history.add({ ...entry, at: entry.at ?? Date.now() });
@@ -141,7 +143,8 @@ export function validateBackup(x: unknown): Backup {
     throw new Error('The backup is missing its data tables.');
   }
   for (const f of t.favourites) {
-    if (typeof f?.toolId !== 'string' || typeof f.order !== 'number') throw new Error('A favourite entry is malformed.');
+    if (typeof f?.toolId !== 'string' || typeof f.order !== 'number')
+      throw new Error('A favourite entry is malformed.');
   }
   for (const h of t.history) {
     if (typeof h?.toolId !== 'string' || typeof h.href !== 'string' || typeof h.at !== 'number') {

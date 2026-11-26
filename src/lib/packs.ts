@@ -16,7 +16,12 @@ export interface Pack {
 }
 
 export const PACKS: Pack[] = [
-  { id: 'scanner', name: 'Scanner engine', detail: 'zxing-wasm barcode decoder', url: zxingWasmUrl },
+  {
+    id: 'scanner',
+    name: 'Scanner engine',
+    detail: 'zxing-wasm barcode decoder',
+    url: zxingWasmUrl,
+  },
   { id: 'oui', name: 'MAC vendor list', detail: 'IEEE OUI registry', phase: 1 },
 ];
 

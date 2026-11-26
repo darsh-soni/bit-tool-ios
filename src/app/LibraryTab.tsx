@@ -17,7 +17,12 @@ export function LibraryTab() {
         [...packs].map(([pack, list]) => (
           <Section key={pack} header={pack}>
             {list.map((p) => (
-              <Row key={p.slug} href={`#/library/${p.slug}`} label={p.title} detail={p.tags.join(' · ')} />
+              <Row
+                key={p.slug}
+                href={`#/library/${p.slug}`}
+                label={p.title}
+                detail={p.tags.join(' · ')}
+              />
             ))}
           </Section>
         ))

@@ -23,7 +23,10 @@ function legacyCopy(text: string): boolean {
  * Copy text and confirm with a toast. `sensitive` adds the reminder that iOS can't clear
  * the clipboard automatically (used for generated passwords).
  */
-export async function copyText(text: string, opts: { sensitive?: boolean; quiet?: boolean } = {}): Promise<boolean> {
+export async function copyText(
+  text: string,
+  opts: { sensitive?: boolean; quiet?: boolean } = {},
+): Promise<boolean> {
   let ok: boolean;
   try {
     await navigator.clipboard.writeText(text);
@@ -34,13 +37,17 @@ export async function copyText(text: string, opts: { sensitive?: boolean; quiet?
   if (!opts.quiet) {
     if (!ok) toast("Couldn't copy. Select the text and copy it manually.", 3500);
     else if (opts.sensitive)
-      toast("Copied. iOS can't clear the clipboard automatically — copy something else when you're done.", 5000);
+      toast(
+        "Copied. iOS can't clear the clipboard automatically — copy something else when you're done.",
+        5000,
+      );
     else toast('Copied');
   }
   return ok;
 }
 
-export type ReadResult = { ok: true; text: string } | { ok: false; reason: 'unsupported' | 'denied' | 'empty' };
+export type ReadResult =
+  { ok: true; text: string } | { ok: false; reason: 'unsupported' | 'denied' | 'empty' };
 
 /** Read the clipboard. On iOS this shows the system "Paste" callout the user must tap. */
 export async function readClipboard(): Promise<ReadResult> {

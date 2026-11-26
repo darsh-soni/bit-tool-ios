@@ -5,6 +5,7 @@ field techs. **Source of truth: `docs/PLAN.md`** (the full brief). Read it befor
 Product name lives only in `src/app/brand.ts`.
 
 ## Product rules (non-negotiable)
+
 - Offline first: every tool except live lookups works with no connection; lookups show an offline state.
 - No backend. Static files only; live lookups hit public CORS HTTPS services via `src/lib/fetcher.ts`.
 - Public repo: never commit client names, IPs, hostnames, credentials or internal docs. Only BIT URL
@@ -17,18 +18,21 @@ Product name lives only in `src/app/brand.ts`.
 - Ask before pushing or adding any paid service. Commit locally after each working step.
 
 ## Stack (versions checked 2026-11-26)
+
 Node 26 LTS · Vite 8 · TypeScript 6.0 strict (not 7: typescript-eslint supports < 6.1) · Preact 11 +
 @preact/signals · vite-plugin-pwa 2 (Workbox, `registerType: 'prompt'`) · Dexie 4 (DB `bitpocket`) ·
 MiniSearch 7 · barcode-detector 3 ponyfill (zxing-wasm, WASM self-hosted via `?url`) · lucide-preact ·
 Vitest 5 (+ fake-indexeddb) · Playwright 1.65 (WebKit in CI; local sandbox uses Chromium) · ESLint 10 + Prettier.
 
 ## Commands
+
 `npm run dev` · `npm run check` (lint + typecheck + test + build) · `npm run e2e` (needs a build;
 set `PW_CHROMIUM_PATH=/opt/pw-browsers/chromium` where WebKit can't install) · `npm run assets`
 (regenerate icons + launch screens with sharp; uses `public/brand/icon.svg` if present).
 `BASE_PATH` env sets Vite `base` (default `/bit-pocket/`; CI uses `/<repo>/` or repo variable `BASE_PATH`).
 
 ## Structure
+
 ```
 src/app/      shell, router, tabs, registry, search, paste-detect, toasts, settings, install card, update banner
 src/ui/       design-system components (Screen, Section, InputRow, ResultRow, StatusPill, BottomSheet, …)
@@ -40,6 +44,7 @@ e2e/          Playwright smoke tests
 ```
 
 ## Conventions
+
 - Registry: `meta.ts` default-exports `ToolMeta` `{ id, name, aliases, tab, icon, summary, offline, phase, detects, input? }`.
   Home grid, search, routes and Paste & detect all derive from it. Views are lazy chunks.
 - Routes are hash routes `#/<id>?param=…`; tools read inputs from `useParams()` so deep links prefill.
@@ -51,18 +56,25 @@ e2e/          Playwright smoke tests
 - Tests: logic in `*.test.ts` next to code. Mark uncertain reference facts with `<!-- verify -->`.
 
 ## Design tokens ("Navy Glass", `src/app/tokens.css`)
-| token | light | dark |
-|---|---|---|
-| bg | #F2F4F8 | #060D1A |
-| surface | #FFFFFF | #0F1B2E |
-| surface-2 | #E8ECF2 | #172740 |
-| text | #333333 | #EEF2F7 |
-| text-2 | #5F6670 | #A3ACB9 |
-| brand | #002E62 | #7DB0F0 |
-| ok / warn / fail | #1E7E34 / #B35400 / #B02A37 | #3DD68C / #FFA552 / #FF6B6B |
-| separator | #D5DBE3 | #24344F |
-BIT green #28A745 / orange #E8740C: fills and icons only, never text. Radii: card 12, input 10, chips pill.
-Spacing grid 8, side margins 16. Type: 34/700, 22/600, 17/600, 17, 15, 13, 12 (in rem).
+
+| token                                                                                                       | light                       | dark                        |
+| ----------------------------------------------------------------------------------------------------------- | --------------------------- | --------------------------- |
+| bg                                                                                                          | #F2F4F8                     | #060D1A                     |
+| surface                                                                                                     | #FFFFFF                     | #0F1B2E                     |
+| surface-2                                                                                                   | #E8ECF2                     | #172740                     |
+| text                                                                                                        | #333333                     | #EEF2F7                     |
+| text-2                                                                                                      | #5F6670                     | #A3ACB9                     |
+| brand                                                                                                       | #002E62                     | #7DB0F0                     |
+| ok / warn / fail                                                                                            | #1E7E34 / #B35400 / #B02A37 | #3DD68C / #FFA552 / #FF6B6B |
+| separator                                                                                                   | #D5DBE3                     | #24344F                     |
+| BIT green #28A745 / orange #E8740C: fills and icons only, never text. Radii: card 12, input 10, chips pill. |
+| Spacing grid 8, side margins 16. Type: 34/700, 22/600, 17/600, 17, 15, 13, 12 (in rem).                     |
 
 ## Status
-- Milestone 1 (Phase 0): in progress. See `docs/TODO.md`.
+
+- **Milestone 1 (Phase 0): built, awaiting on-device check** (2026-11-26). Shell, PWA, Settings,
+  Diagnostics (`#/diagnostics`), scanner spike (`#/scan`), CI/deploy, README. Phase 1 tools exist
+  as meta-only "Soon" tiles. Don't start Phase 1 until the user confirms. See `docs/TODO.md`.
+- Gotchas: WebKit can't be downloaded in the cloud sandbox (use `PW_CHROMIUM_PATH`); `npm audit`
+  flags glob/minimatch inside workbox-build (build-time only, not shipped).
+- Scanner fixtures: `node scripts/gen-barcode-fixtures.mjs` regenerates `e2e/fixtures/*.png`.

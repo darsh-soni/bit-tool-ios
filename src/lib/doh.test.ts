@@ -8,11 +8,16 @@ describe('doh', () => {
       Answer: [{ name: 'example.com.', type: 15, TTL: 300, data: '10 mail.example.com.' }],
     });
     expect(r.rcode).toBe('NOERROR');
-    expect(r.answers).toEqual([{ name: 'example.com', type: 15, typeName: 'MX', ttl: 300, data: '10 mail.example.com.' }]);
+    expect(r.answers).toEqual([
+      { name: 'example.com', type: 15, typeName: 'MX', ttl: 300, data: '10 mail.example.com.' },
+    ]);
   });
 
   it('names NXDOMAIN and unknown types', () => {
-    const r = parseDoh({ Status: 3, Authority: [{ name: 'com.', type: 6, TTL: 900, data: 'a b' }] });
+    const r = parseDoh({
+      Status: 3,
+      Authority: [{ name: 'com.', type: 6, TTL: 900, data: 'a b' }],
+    });
     expect(r.rcode).toBe('NXDOMAIN');
     expect(r.authority[0]!.typeName).toBe('SOA');
     expect(parseDoh({ Status: 0, Answer: [{ type: 99 }] }).answers[0]!.typeName).toBe('TYPE99');
@@ -34,7 +39,9 @@ describe('doh', () => {
   });
 
   it('builds resolver URLs and sends the DoH accept header to Cloudflare', async () => {
-    expect(RESOLVERS.google.url('example.com', 'MX')).toBe('https://dns.google/resolve?name=example.com&type=MX');
+    expect(RESOLVERS.google.url('example.com', 'MX')).toBe(
+      'https://dns.google/resolve?name=example.com&type=MX',
+    );
     let seen: RequestInit | undefined;
     const fetchImpl = (async (_u: string, init: RequestInit) => {
       seen = init;

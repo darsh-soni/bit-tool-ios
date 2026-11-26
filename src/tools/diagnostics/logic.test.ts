@@ -8,7 +8,13 @@ const resp = (body: string, status = 200) =>
 describe('diagnostics probe', () => {
   it('OK when readable', async () => {
     const r = await probe(ep, { fetchImpl: resp('{"Status":0,\n "Answer": []}') });
-    expect(r).toMatchObject({ verdict: 'ok', reachable: true, cors: true, status: 200, sample: '{"Status":0, "Answer": []}' });
+    expect(r).toMatchObject({
+      verdict: 'ok',
+      reachable: true,
+      cors: true,
+      status: 200,
+      sample: '{"Status":0, "Answer": []}',
+    });
   });
 
   it('Warn with the status when the service answers an error', async () => {
@@ -34,7 +40,9 @@ describe('diagnostics probe', () => {
   });
 
   it('offline short-circuits', async () => {
-    expect(await probe(ep, { isOnline: () => false, fetchImpl: resp('') })).toMatchObject({ verdict: 'offline' });
+    expect(await probe(ep, { isOnline: () => false, fetchImpl: resp('') })).toMatchObject({
+      verdict: 'offline',
+    });
   });
 
   it('every endpoint is HTTPS and unique', () => {
@@ -46,15 +54,28 @@ describe('diagnostics probe', () => {
 describe('report', () => {
   it('lists every endpoint and device fact', () => {
     const text = formatReport(
-      [{ id: 'cf-doh', verdict: 'ok', reachable: true, cors: true, status: 200, ms: 42, sample: 'x' }],
+      [
+        {
+          id: 'cf-doh',
+          verdict: 'ok',
+          reachable: true,
+          cors: true,
+          status: 200,
+          ms: 42,
+          sample: 'x',
+        },
+      ],
       { Standalone: 'yes' },
       { app: 'BIT Pocket', version: '0.1.0', at: new Date('2026-11-26T12:00:00Z') },
     );
     expect(text).toContain('[OK] reachable=yes cors=yes status=200 latency=42ms');
     expect(text).toContain('- DNS-over-HTTPS (Google): not run');
     expect(text).toContain('- Standalone: yes');
-    expect(summarise([{ id: 'a', verdict: 'ok', reachable: true, cors: true }, { id: 'b', verdict: 'fail', reachable: false, cors: null }])).toBe(
-      '1/2 services OK',
-    );
+    expect(
+      summarise([
+        { id: 'a', verdict: 'ok', reachable: true, cors: true },
+        { id: 'b', verdict: 'fail', reachable: false, cors: null },
+      ]),
+    ).toBe('1/2 services OK');
   });
 });

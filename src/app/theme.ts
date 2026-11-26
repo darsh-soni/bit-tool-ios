@@ -4,7 +4,9 @@ import { getSetting, setSetting } from '../lib/storage';
 export type Appearance = 'system' | 'light' | 'dark';
 
 const stored = getSetting('appearance');
-export const appearance = signal<Appearance>(stored === 'light' || stored === 'dark' ? stored : 'system');
+export const appearance = signal<Appearance>(
+  stored === 'light' || stored === 'dark' ? stored : 'system',
+);
 
 const THEME_COLORS = { light: '#F2F4F8', dark: '#060D1A' };
 

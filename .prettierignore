@@ -7,3 +7,4 @@ public/splash
 docs/PLAN.md
 playwright-report
 test-results
+e2e/fixtures

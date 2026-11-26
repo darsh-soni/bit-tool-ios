@@ -16,7 +16,18 @@ describe('rdap', () => {
         { eventAction: 'expiration', eventDate: '2030-08-13T04:00:00Z' },
       ],
       nameservers: [{ ldhName: 'A.IANA-SERVERS.NET' }],
-      entities: [{ roles: ['registrar'], vcardArray: ['vcard', [['version', {}, 'text', '4.0'], ['fn', {}, 'text', 'Example Registrar']]] }],
+      entities: [
+        {
+          roles: ['registrar'],
+          vcardArray: [
+            'vcard',
+            [
+              ['version', {}, 'text', '4.0'],
+              ['fn', {}, 'text', 'Example Registrar'],
+            ],
+          ],
+        },
+      ],
     });
     expect(s).toMatchObject({
       name: 'example.com',
@@ -34,7 +45,14 @@ describe('rdap', () => {
       startAddress: '192.0.2.0',
       endAddress: '192.0.2.255',
       country: 'US',
-      entities: [{ roles: ['abuse'], entities: [{ roles: ['registrant'], vcardArray: ['vcard', [['fn', {}, 'text', 'Example Org']]] }] }],
+      entities: [
+        {
+          roles: ['abuse'],
+          entities: [
+            { roles: ['registrant'], vcardArray: ['vcard', [['fn', {}, 'text', 'Example Org']]] },
+          ],
+        },
+      ],
     });
     expect(s.range).toBe('192.0.2.0 – 192.0.2.255');
     expect(s.org).toBe('Example Org');

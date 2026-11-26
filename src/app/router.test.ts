@@ -3,7 +3,10 @@ import { href, parseHash } from './router';
 
 describe('router', () => {
   it('parses paths and query params', () => {
-    expect(parseHash('#/dns?d=bercell.com&t=MX')).toEqual({ path: '/dns', params: { d: 'bercell.com', t: 'MX' } });
+    expect(parseHash('#/dns?d=bercell.com&t=MX')).toEqual({
+      path: '/dns',
+      params: { d: 'bercell.com', t: 'MX' },
+    });
     expect(parseHash('')).toEqual({ path: '/', params: {} });
     expect(parseHash('#/')).toEqual({ path: '/', params: {} });
     expect(parseHash('#settings/')).toEqual({ path: '/settings', params: {} });

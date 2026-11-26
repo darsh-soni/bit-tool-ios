@@ -64,7 +64,12 @@ async function request(provider: string, url: string, opts: FetchOptions): Promi
       referrerPolicy: 'no-referrer',
     });
     if (!res.ok) {
-      throw new FetchError('http', provider, `${provider} answered HTTP ${res.status}.`, res.status);
+      throw new FetchError(
+        'http',
+        provider,
+        `${provider} answered HTTP ${res.status}.`,
+        res.status,
+      );
     }
     return res;
   } catch (e) {
@@ -76,7 +81,8 @@ async function request(provider: string, url: string, opts: FetchOptions): Promi
         `${provider} didn't answer within ${Math.round((opts.timeoutMs ?? DEFAULT_TIMEOUT_MS) / 1000)} s.`,
       );
     }
-    if (ctrl.signal.aborted) throw new FetchError('aborted', provider, `Request to ${provider} cancelled.`);
+    if (ctrl.signal.aborted)
+      throw new FetchError('aborted', provider, `Request to ${provider} cancelled.`);
     throw new FetchError(
       'network',
       provider,
@@ -88,7 +94,11 @@ async function request(provider: string, url: string, opts: FetchOptions): Promi
   }
 }
 
-export async function fetchText(provider: string, url: string, opts: FetchOptions = {}): Promise<FetchResult<string>> {
+export async function fetchText(
+  provider: string,
+  url: string,
+  opts: FetchOptions = {},
+): Promise<FetchResult<string>> {
   const t0 = performance.now();
   const res = await request(provider, url, opts);
   let data: string;
@@ -97,10 +107,21 @@ export async function fetchText(provider: string, url: string, opts: FetchOption
   } catch {
     throw new FetchError('network', provider, `${provider}'s response was cut off.`);
   }
-  return { data, status: res.status, ms: Math.round(performance.now() - t0), provider, url, finalUrl: res.url || url };
+  return {
+    data,
+    status: res.status,
+    ms: Math.round(performance.now() - t0),
+    provider,
+    url,
+    finalUrl: res.url || url,
+  };
 }
 
-export async function fetchJson<T>(provider: string, url: string, opts: FetchOptions = {}): Promise<FetchResult<T>> {
+export async function fetchJson<T>(
+  provider: string,
+  url: string,
+  opts: FetchOptions = {},
+): Promise<FetchResult<T>> {
   const r = await fetchText(provider, url, opts);
   try {
     return { ...r, data: JSON.parse(r.data) as T };
