@@ -1,0 +1,11 @@
+.hash-file-row {
+  cursor: pointer;
+  color: var(--brand);
+}
+.hash-file-row .row-main {
+  color: var(--text);
+}
+.hash-file-row:focus-within {
+  outline: 3px solid var(--brand);
+  outline-offset: -3px;
+}
