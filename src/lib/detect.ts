@@ -157,7 +157,7 @@ export function normaliseDomain(input: string): string | null {
   let s = input.trim().replace(/\.$/, '');
   if (!s || s.length > 253 || /\s/.test(s)) return null;
   // Internationalised names: let the URL parser produce punycode.
-  if (/[^\x00-\x7F]/.test(s)) {
+  if (/[^\p{ASCII}]/u.test(s)) {
     try {
       s = new URL(`http://${s}`).hostname;
     } catch {
@@ -399,7 +399,7 @@ function stripWrapping(s: string): string {
  * Empty array means "not recognised".
  */
 export function detect(input: string): Detection[] {
-  const raw = input.replace(/​/g, '');
+  const raw = input.replace(/\u200B/g, '');
   if (!raw.trim()) return [];
   const out: Detection[] = [];
   const add = (d: Detection | null) => {
@@ -453,7 +453,7 @@ export function detect(input: string): Detection[] {
   add(detectUnixTime(s));
   add(detectUrlEncoded(s));
 
-  if (!email) {
+  if (!email && !out.some((o) => o.kind === 'cidr')) {
     const domain = normaliseDomain(s);
     if (domain && !isIPv4(s)) add({ kind: 'domain', value: domain });
     else {

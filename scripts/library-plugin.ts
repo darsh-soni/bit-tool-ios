@@ -9,7 +9,7 @@ const RESOLVED = '\0' + VIRTUAL;
 
 function walk(dir: string): string[] {
   let out: string[] = [];
-  let entries: string[] = [];
+  let entries: string[];
   try {
     entries = readdirSync(dir);
   } catch {

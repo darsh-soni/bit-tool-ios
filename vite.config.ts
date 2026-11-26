@@ -100,6 +100,7 @@ export default defineConfig({
         orientation: 'any',
         background_color: '#002E62',
         theme_color: '#002E62',
+        lang: 'en-CA',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

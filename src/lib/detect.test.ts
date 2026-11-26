@@ -185,6 +185,8 @@ describe('detect', () => {
     expect(first('192.168.1.10/255.255.254.0')).toMatchObject({ kind: 'cidr', value: '192.168.1.10/23' });
     expect(first('2001:db8::/32')).toEqual({ kind: 'cidr', value: '2001:db8::/32' });
     expect(kinds('10.0.0.0/33')).not.toContain('cidr');
+    expect(kinds('10.0.0.0/8')).toEqual(['cidr']);
+    expect(kinds('2001:db8::/32')).toEqual(['cidr']);
     expect(kinds('192.168.1.10 255.0.255.0')).toEqual([]);
   });
 
@@ -251,7 +253,7 @@ describe('detect', () => {
   });
 
   it('strips zero-width spaces and wrapping quotes', () => {
-    expect(first('​example.com​')).toMatchObject({ kind: 'domain' });
+    expect(first('\u200Bexample.com\u200B')).toMatchObject({ kind: 'domain' });
     expect(first('`192.0.2.5`')).toMatchObject({ kind: 'ipv4' });
   });
 

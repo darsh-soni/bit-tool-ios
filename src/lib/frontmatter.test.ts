@@ -17,7 +17,7 @@ describe('parseFrontmatter', () => {
   });
 
   it('handles CRLF, BOM and comma tags without brackets', () => {
-    const p = parseFrontmatter('﻿---\r\ntitle: "X"\r\ntags: a, b\r\n---\r\nbody');
+    const p = parseFrontmatter('\uFEFF---\r\ntitle: "X"\r\ntags: a, b\r\n---\r\nbody');
     expect(p.data.title).toBe('X');
     expect(p.data.tags).toEqual(['a', 'b']);
     expect(p.body).toBe('body');

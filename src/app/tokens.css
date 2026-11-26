@@ -1,0 +1,98 @@
+/* "Navy Glass" design tokens. Light is the base; dark applies via system preference unless the
+   user forces light, or always when the user forces dark (html[data-theme]). */
+:root {
+  --bg: #f2f4f8;
+  --surface: #ffffff;
+  --surface-2: #e8ecf2;
+  --text: #333333;
+  --text-2: #5f6670;
+  --brand: #002e62;
+  --ok: #1e7e34;
+  --warn: #b35400;
+  --fail: #b02a37;
+  --separator: #d5dbe3;
+  /* BIT brand fills (never text). */
+  --bit-navy: #002e62;
+  --bit-green: #28a745;
+  --bit-orange: #e8740c;
+  /* Derived. */
+  --on-brand: #ffffff;
+  --bar-bg: rgb(242 244 248 / 0.72);
+  --sheet-backdrop: rgb(0 0 0 / 0.32);
+  --tint-ok: rgb(30 126 52 / 0.12);
+  --tint-warn: rgb(179 84 0 / 0.12);
+  --tint-fail: rgb(176 42 55 / 0.12);
+  --tint-brand: rgb(0 46 98 / 0.1);
+  color-scheme: light;
+
+  /* Layout. */
+  --margin: 16px;
+  --radius-card: 12px;
+  --radius-input: 10px;
+  --tap: 44px;
+  --tabbar-h: 50px;
+  --actionbar-h: 0px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --pad-left: max(var(--margin), var(--safe-left));
+  --pad-right: max(var(--margin), var(--safe-right));
+
+  /* iOS type scale relative to Body (17 pt = 1rem with Dynamic Type). */
+  --fs-large-title: 2rem; /* 34 */
+  --fs-title: 1.294rem; /* 22 */
+  --fs-headline: 1rem; /* 17 */
+  --fs-body: 1rem; /* 17 */
+  --fs-subhead: 0.882rem; /* 15 */
+  --fs-footnote: 0.765rem; /* 13 */
+  --fs-caption: 0.706rem; /* 12 */
+
+  --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #060d1a;
+    --surface: #0f1b2e;
+    --surface-2: #172740;
+    --text: #eef2f7;
+    --text-2: #a3acb9;
+    --brand: #7db0f0;
+    --ok: #3dd68c;
+    --warn: #ffa552;
+    --fail: #ff6b6b;
+    --separator: #24344f;
+    --on-brand: #060d1a;
+    --bar-bg: rgb(6 13 26 / 0.72);
+    --sheet-backdrop: rgb(0 0 0 / 0.55);
+    --tint-ok: rgb(61 214 140 / 0.14);
+    --tint-warn: rgb(255 165 82 / 0.14);
+    --tint-fail: rgb(255 107 107 / 0.14);
+    --tint-brand: rgb(125 176 240 / 0.14);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #060d1a;
+  --surface: #0f1b2e;
+  --surface-2: #172740;
+  --text: #eef2f7;
+  --text-2: #a3acb9;
+  --brand: #7db0f0;
+  --ok: #3dd68c;
+  --warn: #ffa552;
+  --fail: #ff6b6b;
+  --separator: #24344f;
+  --on-brand: #060d1a;
+  --bar-bg: rgb(6 13 26 / 0.72);
+  --sheet-backdrop: rgb(0 0 0 / 0.55);
+  --tint-ok: rgb(61 214 140 / 0.14);
+  --tint-warn: rgb(255 165 82 / 0.14);
+  --tint-fail: rgb(255 107 107 / 0.14);
+  --tint-brand: rgb(125 176 240 / 0.14);
+  color-scheme: dark;
+}

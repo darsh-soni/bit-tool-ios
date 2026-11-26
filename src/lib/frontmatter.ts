@@ -26,7 +26,7 @@ function unquote(v: string): string {
 }
 
 export function parseFrontmatter(source: string): ParsedPage {
-  const text = source.replace(/^﻿/, '').replace(/\r\n/g, '\n');
+  const text = source.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
   const raw: Record<string, string> = {};
   let body = text;
   const m = /^---\n([\s\S]*?)\n---\n?/.exec(text);
