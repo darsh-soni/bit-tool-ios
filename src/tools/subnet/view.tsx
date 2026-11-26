@@ -44,7 +44,7 @@ function rows6(r: Subnet6): Pairs {
 
 export default function SubnetView() {
   const [q, setQ] = useParam('q');
-  const [p, setP] = useParam('p');
+  const [p] = useParam('p');
   const [check, setCheck] = useParam('c');
 
   const parsed = parseInput(q);
