@@ -1,0 +1,17 @@
+.mail-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.mail-check {
+  align-items: flex-start;
+}
+.mail-check .row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mail-check-pill {
+  margin-top: 2px;
+}
