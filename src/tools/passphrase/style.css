@@ -1,0 +1,32 @@
+.passphrase-out {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 20px 16px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  font-size: 1.412rem; /* 24 */
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.passphrase-word.alt {
+  color: var(--brand);
+}
+.passphrase-sep {
+  color: var(--warn);
+}
+.passphrase-meta {
+  padding: 0 16px 14px;
+}
+.passphrase-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.passphrase-out > span {
+  display: inline-block;
+  max-width: 100%;
+}
