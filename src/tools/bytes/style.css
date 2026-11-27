@@ -1,0 +1,14 @@
+.bytes-eff {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.bytes-eff input[type='range'] {
+  flex: 1;
+  min-height: 44px;
+  accent-color: var(--brand);
+}
+.bytes-eff output {
+  min-width: 3em;
+  text-align: right;
+}
