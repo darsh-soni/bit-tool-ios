@@ -80,6 +80,36 @@ export const ENDPOINTS: Endpoint[] = [
     url: `https://login.microsoftonline.com/getuserrealm.srf?login=user@${SAMPLE_DOMAIN}&json=1`,
     usedBy: 'Microsoft tenant lookup (federation)',
   },
+  // Phase 2 candidates: confirm from the iPhone before tools depend on them.
+  {
+    id: 'quad9-doh',
+    name: 'DNS-over-HTTPS (Quad9)',
+    provider: 'Quad9',
+    url: `https://dns.quad9.net:5053/dns-query?name=${SAMPLE_DOMAIN}&type=A`,
+    headers: { accept: 'application/dns-json' },
+    usedBy: 'DNS propagation (Phase 2 candidate)',
+  },
+  {
+    id: 'adguard-doh',
+    name: 'DNS-over-HTTPS (AdGuard)',
+    provider: 'AdGuard DNS',
+    url: `https://dns.adguard-dns.com/resolve?name=${SAMPLE_DOMAIN}&type=A`,
+    usedBy: 'DNS propagation (Phase 2 candidate)',
+  },
+  {
+    id: 'crtsh',
+    name: 'Certificate Transparency (crt.sh)',
+    provider: 'crt.sh',
+    url: `https://crt.sh/?q=${SAMPLE_DOMAIN}&output=json`,
+    usedBy: 'Certificate lookup (Phase 2 candidate)',
+  },
+  {
+    id: 'statuspage',
+    name: 'Status page feed (Cloudflare)',
+    provider: 'Cloudflare Status',
+    url: 'https://www.cloudflarestatus.com/api/v2/status.json',
+    usedBy: 'Vendor status board (Phase 2 candidate)',
+  },
   {
     id: 'cf-speed',
     name: 'Speed test download',

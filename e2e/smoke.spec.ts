@@ -121,7 +121,7 @@ test('diagnostics deep link probes every service', async ({ page }) => {
   await page.goto('./#/diagnostics');
   await expect(page.getByRole('heading', { level: 1, name: 'Diagnostics' })).toBeVisible();
   const services = page.getByRole('region', { name: 'Live services' });
-  await expect(services.getByText('OK', { exact: true })).toHaveCount(10);
+  await expect(services.getByText('OK', { exact: true })).toHaveCount(14);
   await expect(
     page.getByRole('region', { name: 'This device' }).getByText('Running standalone'),
   ).toBeVisible();
