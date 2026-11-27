@@ -1,0 +1,12 @@
+.prop-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.prop-head {
+  flex-wrap: wrap;
+}
+.prop-odd {
+  box-shadow: inset 4px 0 0 var(--warn);
+}
