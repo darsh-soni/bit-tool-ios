@@ -46,7 +46,7 @@ test('tabs navigate and show the registry tiles', async ({ page }) => {
     .getByRole('navigation', { name: 'Tabs' })
     .getByRole('link', { name: 'Library' })
     .click();
-  await expect(page.getByText('Library packs arrive in Phase 1')).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'Library' })).toBeVisible();
 });
 
 test('search finds tools by alias', async ({ page }) => {
