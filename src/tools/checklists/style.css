@@ -1,0 +1,121 @@
+/* Site checklists */
+.checklists-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.checklists-bar {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.checklists-bar > span,
+.checklists-mini > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brand);
+  transition: width 0.2s var(--ease);
+}
+.checklists-bar > span.full {
+  background: var(--bit-green);
+}
+.checklists-mini {
+  display: block;
+  height: 4px;
+  margin-top: 6px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.checklists-item-row {
+  gap: 4px;
+  padding-right: 8px;
+}
+.checklists-tick {
+  flex: 1;
+  min-width: 0;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+}
+.checklists-box {
+  flex: none;
+  color: var(--text-2);
+}
+.checklists-box.on {
+  color: var(--ok);
+}
+.checklists-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.checklists-item.done .checklists-text > span:first-child {
+  color: var(--text-2);
+  text-decoration: line-through;
+}
+.checklists-note-preview {
+  overflow-wrap: anywhere;
+}
+.checklists-note {
+  padding: 0 16px 12px 56px;
+}
+.checklists-note textarea,
+.checklists-notes {
+  min-height: 5rem;
+  width: 100%;
+  resize: vertical;
+}
+.checklists-note-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+.checklists-sheet-h {
+  margin-top: 12px;
+}
+.checklists-chips {
+  padding: 0 4px;
+  flex-wrap: wrap;
+}
+.checklists-sheet-group {
+  margin-top: 16px;
+}
+.checklists-sheet-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+.checklists-tpl-row,
+.checklists-tpl-item {
+  gap: 0;
+  padding-right: 8px;
+}
+.checklists-tpl-main {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--tap);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font: inherit;
+}
+.checklists-tpl-row .icon-btn:disabled,
+.checklists-tpl-item .icon-btn:disabled {
+  opacity: 0.3;
+}
