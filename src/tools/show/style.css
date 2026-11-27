@@ -1,0 +1,58 @@
+/* Show screen: full-screen overlay above the tab bar, toasts and banners. */
+.show-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: max(env(safe-area-inset-top), 12px) max(env(safe-area-inset-right), 12px)
+    max(env(safe-area-inset-bottom), 12px) max(env(safe-area-inset-left), 12px);
+  background: #fff;
+  color: #000;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.show-dark {
+  background: #000;
+  color: #fff;
+}
+.show-lamp {
+  background: #fff;
+}
+.show-close {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(128 128 128 / 0.25);
+  color: inherit;
+}
+.show-box {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.show-text {
+  max-width: 100%;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  white-space: pre-wrap;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.show-note {
+  margin: 4px 0 0;
+  text-align: center;
+  font-size: 0.8125rem;
+  opacity: 0.6;
+}
