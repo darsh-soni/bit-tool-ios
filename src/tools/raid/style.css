@@ -1,0 +1,13 @@
+/* RAID calculator */
+.raid-stepper {
+  gap: 8px;
+}
+.raid-stepper .row-main {
+  flex: 1;
+}
+.raid-sizes {
+  padding-top: 0;
+}
+.raid-card {
+  margin-top: 16px;
+}
