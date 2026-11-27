@@ -1,0 +1,26 @@
+/* VLSM planner */
+.vlsm-req {
+  gap: 8px;
+  padding: 8px 8px 8px 16px;
+}
+.vlsm-req .input {
+  min-height: 44px;
+}
+.vlsm-name {
+  flex: 2;
+}
+.vlsm-hosts {
+  flex: 1;
+  max-width: 6.5rem;
+}
+.vlsm-add {
+  gap: 8px;
+  color: var(--brand);
+  font-weight: 500;
+}
+.vlsm-card {
+  margin-top: 16px;
+}
+.vlsm-card p {
+  margin: 8px 0 0;
+}
