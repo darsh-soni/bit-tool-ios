@@ -8,6 +8,19 @@ enter stays on the device.
 
 > Working name. Change it in one place: `src/app/brand.ts`.
 
+## What's in it (v0.2.0)
+
+| Tab     | Tools                                                                                                                                      |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Home    | Search, Paste & detect, favourites, recent results, Quick links, Message templates, Phone directory                                        |
+| Network | My connection, DNS lookup, Mail & M365 health, WHOIS (RDAP), Subnet calculator, MAC lookup, Email header analyzer, Microsoft tenant lookup |
+| Field   | Scanner, Serial capture, Wi-Fi QR, Show screen, Ticket timer                                                                               |
+| Toolbox | Password and passphrase generators, Encoders, Time converter, GUID, Bytes & transfer time, JWT decoder, Hash, Diagnostics                  |
+| Library | Ports and protocols, Windows, Microsoft 365 and Entra, Cabling and Wi-Fi                                                                   |
+
+Every result row copies on tap, and every tool can copy its result as a ticket note or an ITGlue
+note, or share it. Every tool except live lookups works offline.
+
 The full product brief is in [`docs/PLAN.md`](docs/PLAN.md). Contributor and agent notes are in
 [`CLAUDE.md`](CLAUDE.md).
 
@@ -27,16 +40,17 @@ Then open <http://localhost:5173/bit-pocket/>. To try it on your iPhone over Wi-
 `npm run dev -- --host` and open the printed network address. Camera and clipboard need HTTPS
 on iOS, so test the scanner and Paste & detect on the deployed site.
 
-| Command           | What it does                                                    |
-| ----------------- | --------------------------------------------------------------- |
-| `npm run dev`     | Dev server with hot reload (no CSP, no service worker)          |
-| `npm run build`   | Production build into `dist/` (CSP, service worker, precache)   |
-| `npm run preview` | Serve the production build locally                              |
-| `npm run check`   | Lint, typecheck, unit tests and build: run before every commit  |
-| `npm test`        | Vitest unit tests                                               |
-| `npm run e2e`     | Playwright smoke tests (iPhone 17 profile, WebKit and Chromium) |
-| `npm run format`  | Prettier                                                        |
-| `npm run assets`  | Regenerate icons and launch screens from the SVG source (sharp) |
+| Command             | What it does                                                    |
+| ------------------- | --------------------------------------------------------------- |
+| `npm run dev`       | Dev server with hot reload (no CSP, no service worker)          |
+| `npm run build`     | Production build into `dist/` (CSP, service worker, precache)   |
+| `npm run preview`   | Serve the production build locally                              |
+| `npm run check`     | Lint, typecheck, unit tests and build: run before every commit  |
+| `npm test`          | Vitest unit tests                                               |
+| `npm run e2e`       | Playwright smoke tests (iPhone 17 profile, WebKit and Chromium) |
+| `npm run format`    | Prettier                                                        |
+| `npm run assets`    | Regenerate icons and launch screens from the SVG source (sharp) |
+| `npm run packs:oui` | Rebuild the MAC vendor pack (`public/packs/oui.pack.gz`)        |
 
 Playwright needs its browsers once: `npx playwright install --with-deps webkit chromium`. If
 WebKit can't be installed on your machine, run Chromium only:

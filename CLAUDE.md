@@ -72,9 +72,12 @@ e2e/          Playwright smoke tests
 
 ## Status
 
-- **Milestone 1 (Phase 0): built, awaiting on-device check** (2026-11-26). Shell, PWA, Settings,
-  Diagnostics (`#/diagnostics`), scanner spike (`#/scan`), CI/deploy, README. Phase 1 tools exist
-  as meta-only "Soon" tiles. Don't start Phase 1 until the user confirms. See `docs/TODO.md`.
-- Gotchas: WebKit can't be downloaded in the cloud sandbox (use `PW_CHROMIUM_PATH`); `npm audit`
-  flags glob/minimatch inside workbox-build (build-time only, not shipped).
+- **Phase 1 done (v0.2.0, 2026-11-27)**, plus jwt/hash/headers/tenant pulled forward from Phase 2.
+  27 tools, 4 Library packs. Awaiting the user's on-device check. Facts to verify: `docs/TODO.md`.
+- Shared hooks: `useParam` (app/params.ts), `useAsync` (app/lookup.ts), `ExportButton`, `ProviderLine`
+  /`LookupError`/`Loading` (ui), `showHandoff` (app/handoff.ts), `useLive` (tools/scan/useLive.ts).
+- Secrets (passwords, tokens, headers, hash text) are read from `q` once then stripped from the URL.
+- Gotchas: worktrees under `.claude/worktrees/` are ignored by git/ESLint/Prettier; WebKit can't be
+  downloaded in the cloud sandbox (use `PW_CHROMIUM_PATH`); `npm audit` flags glob/minimatch inside
+  workbox-build (build-time only); `packs:oui` behind a proxy needs `NODE_USE_ENV_PROXY=1`.
 - Scanner fixtures: `node scripts/gen-barcode-fixtures.mjs` regenerates `e2e/fixtures/*.png`.
