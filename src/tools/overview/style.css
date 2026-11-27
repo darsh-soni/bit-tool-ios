@@ -1,0 +1,10 @@
+.overview-open {
+  color: var(--brand);
+}
+.overview-mail {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.overview-error {
+  padding: 0 12px 12px;
+}
