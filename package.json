@@ -23,6 +23,7 @@
     "check": "npm run lint && npm run typecheck && npm run test && npm run build"
   },
   "dependencies": {
+    "@cloudflare/speedtest": "^1.17.0",
     "@preact/signals": "^2.11.4",
     "barcode-detector": "^3.2.5",
     "dexie": "^4.4.7",
