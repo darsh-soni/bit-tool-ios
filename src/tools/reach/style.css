@@ -1,0 +1,11 @@
+.reach-limit {
+  margin-top: 16px;
+  border-left: 4px solid var(--brand);
+}
+.reach-progress {
+  gap: 12px;
+}
+.reach-progress progress {
+  flex: 1;
+  accent-color: var(--brand);
+}
