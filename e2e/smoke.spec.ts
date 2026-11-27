@@ -113,7 +113,7 @@ test('settings: appearance override and version', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('radio', { name: 'System' }).check({ force: true });
   await expect(page.locator('html')).not.toHaveAttribute('data-theme');
-  await expect(page.getByText(/^0\.1\.0 \(/)).toBeVisible();
+  await expect(page.getByText(/^\d+\.\d+\.\d+ \(/)).toBeVisible();
 });
 
 test('diagnostics deep link probes every service', async ({ page }) => {
