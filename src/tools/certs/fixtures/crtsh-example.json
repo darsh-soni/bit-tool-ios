@@ -1,0 +1,68 @@
+[
+  {
+    "issuer_ca_id": 295815,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R11",
+    "common_name": "example.com",
+    "name_value": "example.com\nwww.example.com",
+    "id": 1001,
+    "entry_timestamp": "2026-11-01T10:00:01.123",
+    "not_before": "2026-11-01T09:00:00",
+    "not_after": "2027-01-30T09:00:00",
+    "serial_number": "04a1b2c3d4e5f6",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 295815,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R11",
+    "common_name": "example.com",
+    "name_value": "example.com\nwww.example.com",
+    "id": 1002,
+    "entry_timestamp": "2026-11-01T10:00:02.456",
+    "not_before": "2026-11-01T09:00:00",
+    "not_after": "2027-01-30T09:00:00",
+    "serial_number": "04a1b2c3d4e5f6",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 295815,
+    "issuer_name": "C=US, O=Let's Encrypt, CN=R10",
+    "common_name": "mail.example.com",
+    "name_value": "mail.example.com",
+    "id": 900,
+    "entry_timestamp": "2026-09-20T00:00:00.000",
+    "not_before": "2026-09-15T00:00:00",
+    "not_after": "2026-12-14T00:00:00",
+    "serial_number": "03ffee",
+    "result_count": 1
+  },
+  {
+    "issuer_ca_id": 1191,
+    "issuer_name": "C=US, O=DigiCert Inc, CN=DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+    "common_name": "*.example.com",
+    "name_value": "*.example.com\nexample.com",
+    "id": 500,
+    "entry_timestamp": "2025-10-01T00:00:00.000",
+    "not_before": "2025-10-01T00:00:00",
+    "not_after": "2026-10-31T23:59:59",
+    "serial_number": "0c0ffee1",
+    "result_count": 2
+  },
+  {
+    "issuer_ca_id": 7,
+    "issuer_name": "C=US, O=Example CA, CN=Example CA",
+    "common_name": "",
+    "name_value": "legacy.example.com",
+    "id": 1,
+    "entry_timestamp": "2020-01-01T00:00:00.000",
+    "not_before": "2020-01-01T00:00:00",
+    "not_after": "2021-01-01T00:00:00",
+    "serial_number": "01",
+    "result_count": 1
+  },
+  {
+    "issuer_name": "C=US, O=Broken",
+    "common_name": "broken.example.com",
+    "name_value": "broken.example.com",
+    "id": 2
+  }
+]

@@ -1,0 +1,19 @@
+.certs-summary,
+.certs-blocked {
+  margin-top: 16px;
+}
+.certs-head {
+  flex-wrap: wrap;
+}
+.certs-head:empty {
+  display: none;
+}
+.certs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.certs-blocked .t-headline {
+  color: var(--fail);
+}
