@@ -7,8 +7,15 @@ import {
   Upload,
   Package,
   HardDrive,
+  Lock,
 } from 'lucide-preact';
-import { Screen, Section, Row, SegmentedControl } from '../ui';
+import { Screen, Section, Row, SegmentedControl, BottomSheet } from '../ui';
+import {
+  encryptBackup,
+  decryptBackup,
+  isEncryptedBackup,
+  type EncryptedBackup,
+} from '../lib/backupCrypto';
 import { appearance, type Appearance } from './theme';
 import { getSetting, setSetting, exportBackup, importBackup, eraseAll } from '../lib/storage';
 import { checkForUpdate, swState, VERSION } from './pwa';
@@ -244,52 +251,142 @@ function StorageSection() {
   );
 }
 
+function saveFile(json: string, name: string) {
+  const f = new File([json], name, { type: 'application/json' });
+  return f;
+}
+
+async function shareOrDownload(f: File) {
+  if (navigator.canShare?.({ files: [f] })) {
+    try {
+      await navigator.share({ files: [f], title: `${APP_NAME} backup` });
+      return;
+    } catch (e) {
+      if (e instanceof DOMException && e.name === 'AbortError') return;
+    }
+  }
+  const url = URL.createObjectURL(f);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = f.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}
+
+type Sheet = { mode: 'closed' } | { mode: 'encrypt' } | { mode: 'decrypt'; env: EncryptedBackup };
+
 function BackupSection() {
   const file = useRef<HTMLInputElement>(null);
+  const [sheet, setSheet] = useState<Sheet>({ mode: 'closed' });
+  const [pass, setPass] = useState('');
+  const [pass2, setPass2] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const date = () => new Date().toISOString().slice(0, 10);
+  const close = () => {
+    setSheet({ mode: 'closed' });
+    setPass('');
+    setPass2('');
+    setErr('');
+    setBusy(false);
+  };
+
   const doExport = async () => {
     const backup = await exportBackup(`${APP_NAME} ${VERSION.label}`);
-    const json = JSON.stringify(backup, null, 2);
-    const name = `bitpocket-backup-${new Date().toISOString().slice(0, 10)}.json`;
-    const f = new File([json], name, { type: 'application/json' });
-    if (navigator.canShare?.({ files: [f] })) {
-      try {
-        await navigator.share({ files: [f], title: `${APP_NAME} backup` });
-        return;
-      } catch (e) {
-        if (e instanceof DOMException && e.name === 'AbortError') return;
-      }
-    }
-    const url = URL.createObjectURL(f);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+    await shareOrDownload(
+      saveFile(JSON.stringify(backup, null, 2), `bitpocket-backup-${date()}.json`),
+    );
   };
+
+  const doEncryptedExport = async () => {
+    if (pass.length < 8) return setErr('Use at least 8 characters.');
+    if (pass !== pass2) return setErr("The passphrases don't match.");
+    setBusy(true);
+    try {
+      const backup = await exportBackup(`${APP_NAME} ${VERSION.label}`);
+      const env = await encryptBackup(JSON.stringify(backup), pass);
+      const f = saveFile(JSON.stringify(env, null, 2), `bitpocket-backup-${date()}.encrypted.json`);
+      close();
+      await shareOrDownload(f);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+      setBusy(false);
+    }
+  };
+
+  const restore = async (data: unknown) => {
+    await importBackup(data);
+    await loadUserData();
+    toast('Backup restored. Settings apply after a reload.', 4000);
+  };
+
   const doImport = async (f: File) => {
     try {
-      await importBackup(JSON.parse(await f.text()));
-      await loadUserData();
-      toast('Backup restored. Settings apply after a reload.', 4000);
+      const data: unknown = JSON.parse(await f.text());
+      if (isEncryptedBackup(data)) setSheet({ mode: 'decrypt', env: data });
+      else await restore(data);
     } catch (e) {
       toast(e instanceof Error ? e.message : "Couldn't read that file.", 4000);
     }
   };
+
+  const doDecrypt = async () => {
+    if (sheet.mode !== 'decrypt') return;
+    setBusy(true);
+    try {
+      const json = await decryptBackup(sheet.env, pass);
+      close();
+      await restore(JSON.parse(json));
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : String(e));
+      setBusy(false);
+    }
+  };
+
+  const passField = (label: string, value: string, set: (v: string) => void, id: string) => (
+    <div class="input-row">
+      <label class="input-label" for={id}>
+        {label}
+      </label>
+      <input
+        id={id}
+        class="input"
+        style={{ width: '100%' }}
+        type="password"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck={false}
+        value={value}
+        onInput={(e) => {
+          set((e.currentTarget as HTMLInputElement).value);
+          setErr('');
+        }}
+      />
+    </div>
+  );
+
   return (
     <Section
       header="Backup"
-      footer="Backups are plain JSON (favourites, recent results, settings). They never contain passwords."
+      footer="Backups hold favourites, recent results, serial batches, timers, links, templates, contacts and settings. Never passwords. Encrypted backups use AES-256 with a key derived from your passphrase; if you forget it, the backup can't be opened."
     >
       <Row
         icon={<Upload size={20} aria-hidden="true" />}
         label="Export backup"
-        detail="Share sheet, or download"
+        detail="Plain JSON · share sheet or download"
         onClick={doExport}
+      />
+      <Row
+        icon={<Lock size={20} aria-hidden="true" />}
+        label="Export encrypted backup…"
+        detail="Protected with a passphrase"
+        onClick={() => setSheet({ mode: 'encrypt' })}
       />
       <Row
         icon={<Download size={20} aria-hidden="true" />}
         label="Restore from file…"
-        detail="Replaces data on this device"
+        detail="Plain or encrypted · replaces data on this device"
         onClick={() => file.current?.click()}
       />
       <input
@@ -305,6 +402,39 @@ function BackupSection() {
           (e.currentTarget as HTMLInputElement).value = '';
         }}
       />
+      <BottomSheet
+        open={sheet.mode !== 'closed'}
+        onClose={close}
+        title={sheet.mode === 'decrypt' ? 'Unlock backup' : 'Encrypted backup'}
+      >
+        <div class="group" style={{ marginTop: '12px' }}>
+          {passField('Passphrase', pass, setPass, 'bk-pass')}
+          {sheet.mode === 'encrypt' && passField('Repeat passphrase', pass2, setPass2, 'bk-pass2')}
+        </div>
+        {err && (
+          <p class="section-footer" role="alert" style={{ color: 'var(--fail)' }}>
+            {err}
+          </p>
+        )}
+        <p class="section-footer">
+          {sheet.mode === 'decrypt'
+            ? 'Enter the passphrase used when this backup was made.'
+            : 'At least 8 characters. A few random words works well. It is never stored.'}
+        </p>
+        <button
+          type="button"
+          class="btn btn-primary btn-block"
+          style={{ marginTop: '12px' }}
+          disabled={busy || !pass}
+          onClick={() => void (sheet.mode === 'decrypt' ? doDecrypt() : doEncryptedExport())}
+        >
+          {busy
+            ? 'Working…'
+            : sheet.mode === 'decrypt'
+              ? 'Unlock and restore'
+              : 'Encrypt and export'}
+        </button>
+      </BottomSheet>
     </Section>
   );
 }
