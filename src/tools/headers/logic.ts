@@ -306,7 +306,6 @@ export const CAT_MEANING: Record<string, string> = {
   BIMP: 'Brand impersonation',
   FTBP: 'File type block (anti-malware policy)',
   OSPM: 'Outbound spam',
-  FTBP: 'Filtered by file type',
   INTOS: 'Intra-organization phishing',
   ONPM: 'Not spam (on-premises)',
 };
