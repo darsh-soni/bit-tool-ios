@@ -1,0 +1,69 @@
+/* Ticket timer */
+.timer-row {
+  gap: 4px;
+  padding-right: 12px;
+}
+.timer-main {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+}
+.timer-notes {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timer-clock {
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+.timer-row.running .timer-clock {
+  color: var(--ok);
+}
+.timer-row.running {
+  box-shadow: inset 4px 0 0 var(--bit-green);
+}
+.timer-toggle {
+  min-width: 5.5rem;
+}
+.timer-seg {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 8px;
+  padding: 10px 8px 10px 16px;
+}
+.timer-seg > button {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+.timer-seg label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.timer-seg .input {
+  font-size: max(16px, 0.9375rem);
+  padding: 8px;
+}
+.timer-sheet-top {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.timer-error {
+  color: var(--fail);
+}
