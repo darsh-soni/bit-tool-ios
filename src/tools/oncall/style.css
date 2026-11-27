@@ -1,0 +1,77 @@
+/* On-call incident log */
+.oncall-row.open.sev-high,
+.oncall-row.open.sev-critical {
+  box-shadow: inset 4px 0 0 var(--fail);
+}
+.oncall-row.open.sev-medium {
+  box-shadow: inset 4px 0 0 var(--bit-orange);
+}
+.oncall-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.oncall-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.oncall-last {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.oncall-handover {
+  margin: 0;
+  padding: 4px 16px 12px;
+  font-size: var(--fs-footnote);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--text);
+}
+.oncall-sheet-group {
+  margin-top: 12px;
+}
+.oncall-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+}
+.oncall-head.sev-high,
+.oncall-head.sev-critical {
+  box-shadow: inset 4px 0 0 var(--fail);
+}
+.oncall-head.sev-medium {
+  box-shadow: inset 4px 0 0 var(--bit-orange);
+}
+.oncall-h {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.oncall-state {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.oncall-running {
+  color: var(--fail);
+}
+.oncall-entry {
+  padding-left: 0;
+  padding-right: 0;
+  margin-top: 8px;
+}
+.oncall-entry-input {
+  width: 100%;
+  min-height: 5.5rem;
+  font-size: max(16px, 1.0625rem);
+  resize: vertical;
+}
+.oncall-hint {
+  margin: 6px 0 0;
+}
