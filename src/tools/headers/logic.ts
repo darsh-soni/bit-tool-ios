@@ -244,17 +244,22 @@ export function formatDelay(s: number): string {
 
 // ---------- Microsoft 365 ----------
 
-/** Spam confidence level meanings (Microsoft Learn, "Spam confidence level"). <!-- verify --> */
+/** Spam confidence level meanings (Microsoft Learn, "Spam confidence level", checked 2026-11). */
 export function sclMeaning(scl: number): { text: string; status: AuthStatus } {
   if (scl === -1)
     return { text: 'Skipped spam filtering (safe sender, allow rule or internal)', status: 'info' };
   if (scl <= 1) return { text: 'Not spam', status: 'ok' };
   if (scl <= 4) return { text: 'Not spam (unusual value)', status: 'ok' };
   if (scl <= 6) return { text: 'Spam: goes to Junk by default', status: 'warn' };
+  if (scl === 7)
+    return {
+      text: 'Set by another feature (e.g. a DMARC failure policy), not the spam filter',
+      status: 'warn',
+    };
   return { text: 'High confidence spam: quarantined or Junk', status: 'fail' };
 }
 
-/** X-Forefront-Antispam-Report field labels and value meanings. <!-- verify --> */
+/** X-Forefront-Antispam-Report field labels and value meanings. Some SFV wording is from memory <!-- verify --> */
 export const FOREFRONT_FIELDS: Record<string, string> = {
   CIP: 'Connecting IP',
   CTRY: 'Source country',
@@ -298,6 +303,8 @@ export const CAT_MEANING: Record<string, string> = {
   UIMP: 'User impersonation',
   AMP: 'Anti-malware',
   SAP: 'Safe attachments',
+  BIMP: 'Brand impersonation',
+  FTBP: 'File type block (anti-malware policy)',
   OSPM: 'Outbound spam',
   FTBP: 'Filtered by file type',
   INTOS: 'Intra-organization phishing',

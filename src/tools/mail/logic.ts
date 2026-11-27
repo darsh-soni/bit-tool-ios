@@ -64,7 +64,8 @@ const FILTERS: [name: string, re: RegExp][] = [
 ];
 
 /** Exchange Online inbound. `*.mx.microsoft` is the newer DNSSEC-capable inbound name. */
-// verify: MX target formats (mail.protection.outlook.com and the newer mx.microsoft)
+// Source: Microsoft, "Implementing inbound SMTP DANE with DNSSEC for Exchange Online" (2024):
+// <domain-with-dashes>.<id>.mx.microsoft; the classic name never gets DNSSEC.
 export const isM365Mx = (host: string) =>
   /\.mail\.protection\.outlook\.com$|\.mx\.microsoft$/.test(host);
 const isGoogleMx = (host: string) => /(^|\.)(google|googlemail)\.com$/.test(host);
@@ -656,7 +657,8 @@ export function gradeDmarc(domain: string, txts: string[]): Check[] {
  *   newer (domains set up from 2025): selector1-contoso-com._domainkey.contoso.<partition>.dkim.mail.microsoft
  *          e.g. ….contoso.n-v1.dkim.mail.microsoft
  */
-// verify: DKIM target formats (could not open Microsoft Learn from the build sandbox)
+// Source: Microsoft Learn, "Configure DKIM" (checked 2026-11): partition label looks like `n-v1`.
+// Techs should copy the exact value from the Defender portal or Get-DkimSigningConfig.
 const DKIM_TARGET =
   /^(selector[12])-([a-z0-9-]+)\._domainkey\.([a-z0-9-]+)\.(onmicrosoft\.com|[a-z0-9-]+\.dkim\.mail\.microsoft)$/;
 

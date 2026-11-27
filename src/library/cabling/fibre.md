@@ -10,7 +10,7 @@ tags: [fibre, fiber, singlemode, multimode, om3, om4, os2, lc, sc, apc, upc, sfp
 | -------------------- | --------------- | ----------------------- | ------------------------------------------ |
 | OS1 / OS2 singlemode | 9/125 µm        | Yellow                  | Long distance; 1310 and 1550 nm            |
 | OM1 multimode        | 62.5/125 µm     | Orange                  | Legacy                                     |
-| OM2 multimode        | 50/125 µm       | Orange                  | Legacy                                     |
+| OM2 multimode        | 50/125 µm       | Orange (grey is common) | Legacy                                     |
 | OM3 multimode        | 50/125 µm       | Aqua                    | Laser-optimised; 10G                       |
 | OM4 multimode        | 50/125 µm       | Aqua (sometimes violet) | Laser-optimised; longer 10G/40G/100G reach |
 | OM5 multimode        | 50/125 µm       | Lime green              | Wideband (SWDM)                            |
@@ -45,8 +45,9 @@ Both ends must use matching optics (same standard and wavelength).
 | Blue   | Singlemode UPC (flat polish)      |
 | Green  | Singlemode APC (8° angled polish) |
 | Beige  | Multimode OM1                     |
-| Black  | Multimode OM2 <!-- verify -->     |
+| Black  | Multimode OM2                     |
 | Aqua   | Multimode OM3 / OM4               |
+| Lime   | Multimode OM5                     |
 
 **Never mate APC (green) with UPC (blue).** The angles don't match: high loss and possible damage to the end faces.
 

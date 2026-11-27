@@ -36,7 +36,7 @@ Common voice problems:
 
 ## Microsoft Teams media
 
-Teams calls and meetings prefer UDP 3478–3481 to Microsoft's media relays, then fall back to TCP 443. <!-- verify -->
+Teams calls and meetings prefer UDP 3478–3481 to Microsoft's media relays, then fall back to TCP 443 (3478 STUN, 3479 audio, 3480 video, 3481 screen sharing).
 Blocking those UDP ports doesn't break calls but makes quality worse.
 
 ## Quick test

@@ -126,7 +126,7 @@ Message trace for the last two days:
 Get-MessageTraceV2 -SenderAddress sender@example.net -StartDate (Get-Date).AddDays(-2) -EndDate (Get-Date)
 ```
 
-`Get-MessageTraceV2` replaces `Get-MessageTrace`. <!-- verify -->
+`Get-MessageTraceV2` replaces `Get-MessageTrace` and `Get-MessageTraceDetail` (deprecation began 1 September 2025 for worldwide tenants).
 
 Quarantined messages for a recipient, then release one:
 
@@ -216,7 +216,7 @@ $sku = Get-MgSubscribedSku | Where-Object SkuPartNumber -eq 'O365_BUSINESS_PREMI
 Set-MgUserLicense -UserId user@example.com -AddLicenses @{ SkuId = $sku.SkuId } -RemoveLicenses @()
 ```
 
-`O365_BUSINESS_PREMIUM` is the part number for Microsoft 365 Business Standard. <!-- verify -->
+`O365_BUSINESS_PREMIUM` is the part number for Microsoft 365 Business Standard (`SPB` is Business Premium, `O365_BUSINESS_ESSENTIALS` is Business Basic).
 
 ## Microsoft Graph: groups and devices
 

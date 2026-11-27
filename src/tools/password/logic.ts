@@ -26,7 +26,7 @@ export const SYMBOLS = '!@#$%^&*()-_=+[]{}:;,.?/~<>|';
 /**
  * Microsoft 365 / Entra cloud passwords accept these (all are in Entra's allowed set), and
  * they're all on the first symbol page of the iPhone keyboard. Entra allows 8–256 chars and
- * needs 3 of 4 classes. verify: re-check against Microsoft's current Entra password policy page.
+ * needs 3 of 4 classes. All of these symbols are on Entra's allowed list (checked 2026-11).
  */
 export const M365_SYMBOLS = '-/()$&@?!';
 /** Symbols with short, unambiguous spoken names (for reading a password over the phone). */

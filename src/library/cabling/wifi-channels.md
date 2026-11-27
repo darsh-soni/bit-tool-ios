@@ -25,12 +25,12 @@ General rules for Canada and the US. Exact channels and power limits depend on t
 
 ## 5 GHz
 
-| Band               | Channels (20 MHz)       | Notes                                                                               |
-| ------------------ | ----------------------- | ----------------------------------------------------------------------------------- |
-| UNII-1             | 36, 40, 44, 48          | No DFS                                                                              |
-| UNII-2A            | 52, 56, 60, 64          | DFS                                                                                 |
-| UNII-2C (extended) | 100 to 144              | DFS. Canada has historically excluded 120, 124, 128 (weather radar) <!-- verify --> |
-| UNII-3             | 149, 153, 157, 161, 165 | No DFS                                                                              |
+| Band               | Channels (20 MHz)       | Notes                                                                                              |
+| ------------------ | ----------------------- | -------------------------------------------------------------------------------------------------- |
+| UNII-1             | 36, 40, 44, 48          | No DFS                                                                                             |
+| UNII-2A            | 52, 56, 60, 64          | DFS                                                                                                |
+| UNII-2C (extended) | 100 to 144              | DFS. Canada allowed 120, 124, 128 from July 2025 (RSS-247 Issue 4); older gear may still skip them |
+| UNII-3             | 149, 153, 157, 161, 165 | No DFS                                                                                             |
 
 Wider channels bond neighbours:
 

@@ -16,16 +16,19 @@ Shell, PWA, Settings, Diagnostics, scanner spike, CI/deploy, README. Deployed 20
 - [x] Shell polish: inset separators, Back restores scroll, tab re-tap, offline pill, erase all data
 - [ ] User: on-device checklist for v0.2.0; confirm grading choices in Mail & M365 health
 
-## Facts to verify (marked `verify` / `<!-- verify -->` in code and Library)
+## Facts to verify
 
-- Mail: Microsoft DKIM CNAME target formats; `*.mx.microsoft` accepted as Exchange Online MX
-- Password: M365 preset symbol set `-/()$&@?!`
-- Headers: SCL ranges; Forefront SFV/CAT/IPV meanings
-- Tenant: region codes (USGov), sub-scope codes (GCC, DOD, DODCON), cloud instance names
-- Library: Teams UDP 3478–3481; WindowsUpdateClient 19/20; MsiInstaller 11724; Get-MessageTraceV2;
-  O365_BUSINESS_PREMIUM = Business Standard; black connector = OM2; CMG ↔ FT4; Canada 5 GHz
-  channels 120–128
-- Wi-Fi QR: quoted SSIDs in `WIFI:` strings; window.print() in Home Screen mode
+Checked 2026-11-27 (web-search summaries of Microsoft Learn, FOA, Siemon, ISED secondary sources) and
+fixed: DKIM `-v1.dkim.mail.microsoft` format, `*.mx.microsoft` MX, Entra symbol set, SCL values
+(incl. 7), Teams ports, Event IDs 19/20/11724, Get-MessageTraceV2, licence SKUs, fibre colours
+(OM2 grey, OM5 lime), CMR has no FT equivalent, Canada 5 GHz 120–128 now allowed (RSS-247 Issue 4),
+WIFI: generator never adds quotes.
+
+Still open (need learn.microsoft.com access or a device):
+
+- Tenant: region codes AS/OC/SA/AF/USGov and sub-scopes DOD/DODCON (`src/tools/tenant/logic.ts`)
+- Headers: some SFV value wording (`src/tools/headers/logic.ts`)
+- Wi-Fi QR: does `window.print()` work in Home Screen mode (device test)
 
 ## Phase 2 (remaining, not started)
 

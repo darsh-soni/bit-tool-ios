@@ -38,11 +38,12 @@ A channel is at most 100 m: a 90 m permanent link plus up to 10 m of patch cords
 
 ## Jackets and fire ratings
 
-| US (NEC)     | Canada (CSA)    | Where                                 |
-| ------------ | --------------- | ------------------------------------- |
-| CMP (plenum) | FT6             | Air-handling spaces (plenum ceilings) |
-| CMR (riser)  | FT4             | Vertical runs between floors          |
-| CM / CMG     | FT4 (or better) | General building use <!-- verify -->  |
+| US (NEC)     | Canada (CSA)                                                | Where                                 |
+| ------------ | ----------------------------------------------------------- | ------------------------------------- |
+| CMP (plenum) | FT6                                                         | Air-handling spaces (plenum ceilings) |
+| CMR (riser)  | No direct equivalent (UL 1666 riser test); check local code | Vertical runs between floors          |
+| CMG          | FT4                                                         | General building use                  |
+| CM / CMH     | FT1                                                         | Lowest common rating                  |
 
 LSZH (low smoke, zero halogen) is common outside North America. Use the rating the building code and the site's spec require; a higher rating can always replace a lower one.
 

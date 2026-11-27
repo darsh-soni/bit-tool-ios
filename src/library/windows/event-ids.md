@@ -106,17 +106,17 @@ Open Event Viewer with `eventvwr.msc`. Security events on a domain account (lock
 | 5719        | NETLOGON                | No domain controller available                     |
 | 1129        | GroupPolicy             | Group Policy failed: no network connection to a DC |
 | 10016       | DistributedCOM          | DCOM permission warning. Usually harmless noise    |
-| 19 / 20     | WindowsUpdateClient     | Update installed / update failed <!-- verify -->   |
+| 19 / 20     | WindowsUpdateClient     | Update installed / update failed                   |
 
 ## Application log
 
-| ID    | Source            | Meaning                                        |
-| ----- | ----------------- | ---------------------------------------------- |
-| 1000  | Application Error | App crashed (names the faulting module)        |
-| 1002  | Application Hang  | App stopped responding                         |
-| 1026  | .NET Runtime      | .NET app crashed                               |
-| 11707 | MsiInstaller      | Install completed successfully                 |
-| 11724 | MsiInstaller      | Removal completed successfully <!-- verify --> |
+| ID    | Source            | Meaning                                 |
+| ----- | ----------------- | --------------------------------------- |
+| 1000  | Application Error | App crashed (names the faulting module) |
+| 1002  | Application Hang  | App stopped responding                  |
+| 1026  | .NET Runtime      | .NET app crashed                        |
+| 11707 | MsiInstaller      | Install completed successfully          |
+| 11724 | MsiInstaller      | Removal completed successfully          |
 
 ## Other logs
 
