@@ -107,8 +107,15 @@ export const ENDPOINTS: Endpoint[] = [
     id: 'statuspage',
     name: 'Status page feed (Cloudflare)',
     provider: 'Cloudflare Status',
-    url: 'https://www.cloudflarestatus.com/api/v2/status.json',
-    usedBy: 'Vendor status board (Phase 2 candidate)',
+    url: 'https://www.cloudflarestatus.com/api/v2/summary.json',
+    usedBy: 'Vendor status board',
+  },
+  {
+    id: 'statuspage-github',
+    name: 'Status page feed (GitHub)',
+    provider: 'GitHub Status',
+    url: 'https://www.githubstatus.com/api/v2/summary.json',
+    usedBy: 'Vendor status board',
   },
   {
     id: 'cf-speed',
