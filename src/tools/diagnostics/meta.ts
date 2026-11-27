@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 0,
   detects: [],
   order: 9,
+  section: 'App',
 };
 
 export default meta;

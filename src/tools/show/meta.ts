@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: [],
   order: 4,
+  section: 'On site',
 };
 
 export default meta;

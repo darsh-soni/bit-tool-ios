@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: ['base64', 'urlencoded', 'jwt'],
   order: 3,
+  section: 'Converters',
 };
 
 export default meta;

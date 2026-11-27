@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: [],
   order: 3,
+  section: 'Capture',
 };
 
 export default meta;

@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: ['domain', 'ipv4', 'ipv6'],
   order: 4,
+  section: 'Lookups',
 };
 
 export default meta;

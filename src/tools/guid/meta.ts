@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: ['guid'],
   order: 5,
+  section: 'Generators',
 };
 
 export default meta;

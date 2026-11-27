@@ -13,6 +13,7 @@ const meta: ToolMeta = {
   detects: [],
   input: 'q',
   order: 8,
+  section: 'Decode and verify',
 };
 
 export default meta;

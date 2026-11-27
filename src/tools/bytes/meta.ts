@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: [],
   order: 6,
+  section: 'Converters',
 };
 
 export default meta;

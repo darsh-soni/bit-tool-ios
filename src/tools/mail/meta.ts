@@ -22,6 +22,7 @@ const meta: ToolMeta = {
   detects: ['domain', 'email'],
   input: 'd',
   order: 3,
+  section: 'Email',
 };
 
 export default meta;

@@ -23,6 +23,7 @@ const meta: ToolMeta = {
   detects: ['headers'],
   input: 'q',
   order: 7,
+  section: 'Email',
 };
 
 export default meta;

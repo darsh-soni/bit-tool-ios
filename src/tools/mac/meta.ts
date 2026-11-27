@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: ['mac'],
   order: 6,
+  section: 'Addresses',
 };
 
 export default meta;

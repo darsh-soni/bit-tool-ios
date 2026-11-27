@@ -28,7 +28,7 @@ import { db, type SerialBatch, type SerialItem } from '../../lib/storage';
 import { BottomSheet, EmptyState, ResultRow, Row, Section, SegmentedControl } from '../../ui';
 import { Camera } from '../scan/Camera';
 import { decodeImage } from '../scan/engine';
-import { useLive } from '../scan/useLive';
+import { useLive } from '../../app/useLive';
 import { downscalePhoto, shareOrDownload } from './files';
 import {
   buildManifest,

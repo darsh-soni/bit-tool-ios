@@ -13,6 +13,7 @@ const meta: ToolMeta = {
   detects: ['jwt'],
   input: 'q',
   order: 7,
+  section: 'Decode and verify',
 };
 
 export default meta;

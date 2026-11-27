@@ -26,6 +26,8 @@ export interface ToolMeta {
   input?: string;
   /** Sort order within its tab. */
   order?: number;
+  /** Group heading on the tab screen, e.g. "Lookups". Tools without one go under "More". */
+  section?: string;
 }
 
 export interface Tool extends ToolMeta {
@@ -58,4 +60,16 @@ export function buildRegistry(
 export const TOOLS: Tool[] = buildRegistry(metas, views);
 export const toolById = (id: string): Tool | undefined => TOOLS.find((t) => t.id === id);
 export const toolsInTab = (tab: TabId): Tool[] => TOOLS.filter((t) => t.tab === tab);
+/** Tools of a tab grouped by section, sections in the order their first tool appears. */
+export function sectionsInTab(tab: TabId): { title: string; tools: Tool[] }[] {
+  const out: { title: string; tools: Tool[] }[] = [];
+  for (const t of toolsInTab(tab)) {
+    const title = t.section ?? 'More';
+    let g = out.find((x) => x.title === title);
+    if (!g) out.push((g = { title, tools: [] }));
+    g.tools.push(t);
+  }
+  return out;
+}
+
 export const toolHref = (t: Pick<ToolMeta, 'id'>) => `#/${t.id}`;

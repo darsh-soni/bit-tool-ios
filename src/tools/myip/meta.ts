@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: [],
   order: 1,
+  section: 'Lookups',
 };
 
 export default meta;

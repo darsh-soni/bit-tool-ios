@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: ['cidr', 'ipv4'],
   order: 5,
+  section: 'Addresses',
 };
 
 export default meta;

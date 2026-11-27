@@ -27,7 +27,7 @@ import {
   Section,
   SegmentedControl,
 } from '../../ui';
-import { useLive } from '../scan/useLive';
+import { useLive } from '../../app/useLive';
 import {
   dateKey,
   daySummary,

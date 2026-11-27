@@ -12,6 +12,7 @@ const meta: ToolMeta = {
   phase: 1,
   detects: ['unixtime'],
   order: 4,
+  section: 'Converters',
 };
 
 export default meta;

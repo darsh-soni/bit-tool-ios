@@ -67,6 +67,7 @@ export function Home() {
             </p>
           )}
           <InstallCard />
+          <RecentTools />
           <Favourites />
           <QuickLinks />
           <Section header="Helpers">
@@ -124,6 +125,35 @@ function SearchResults({ query }: { query: string }) {
         );
       })}
     </Section>
+  );
+}
+
+/** Up to six tools used most recently (from Recent results), as a quick-launch chip row. */
+function RecentTools() {
+  const ids: string[] = [];
+  for (const h of history.value) {
+    if (!ids.includes(h.toolId) && toolById(h.toolId)) ids.push(h.toolId);
+    if (ids.length === 6) break;
+  }
+  if (ids.length < 2) return null;
+  return (
+    <section class="section" aria-labelledby="recent-tools-h">
+      <h2 class="section-header" id="recent-tools-h">
+        Recently used
+      </h2>
+      <div class="chips recent-tools">
+        {ids.map((id) => {
+          const t = toolById(id)!;
+          const Icon = t.icon;
+          return (
+            <a key={id} class="chip recent-tool" href={`#/${id}`}>
+              <Icon size={16} aria-hidden="true" />
+              {t.name}
+            </a>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 

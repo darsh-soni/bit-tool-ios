@@ -23,7 +23,7 @@ import { EmptyState, ExportButton, ResultRow, Row, Section, SegmentedControl } f
 import { Camera, type StopReason } from './Camera';
 import { cameraError, decodeImage, formatLabel } from './engine';
 import { SCAN_HISTORY_LIMIT, formatWhen, httpUrl, isWifiPayload, redactForHistory } from './logic';
-import { useLive } from './useLive';
+import { useLive } from '../../app/useLive';
 import { setWifiHandoff } from '../wifiqr/handoff';
 
 type Mode = 'single' | 'continuous';
