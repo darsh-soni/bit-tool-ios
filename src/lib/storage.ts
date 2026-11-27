@@ -125,6 +125,88 @@ export interface ScanRecord {
   at: number;
 }
 
+// ---------- Phase 2 tables ----------
+
+export interface ChecklistItem {
+  text: string;
+  done: boolean;
+  note?: string;
+}
+
+/** A checklist in progress (from a template or ad hoc). */
+export interface Checklist {
+  id?: number;
+  name: string;
+  /** Free-text site or ticket reference. */
+  site?: string;
+  templateId?: number;
+  items: ChecklistItem[];
+  notes: string;
+  created: number;
+  updated: number;
+}
+
+export interface ChecklistTemplate {
+  id?: number;
+  name: string;
+  items: string[];
+  order: number;
+}
+
+export interface ClientCard {
+  id?: number;
+  name: string;
+  sites?: string;
+  contacts: { name: string; role?: string; phone?: string; email?: string }[];
+  systems?: string;
+  links: { name: string; url: string }[];
+  notes: string;
+  updated: number;
+}
+
+export interface IncidentEntry {
+  at: number;
+  text: string;
+}
+
+export interface Incident {
+  id?: number;
+  title: string;
+  severity: 'low' | 'medium' | 'high' | 'critical';
+  client?: string;
+  opened: number;
+  closed?: number;
+  entries: IncidentEntry[];
+}
+
+export interface SpeedRun {
+  id?: number;
+  /** Site label the user picked, e.g. "Main office". */
+  site: string;
+  at: number;
+  downMbps?: number;
+  upMbps?: number;
+  latencyMs?: number;
+  jitterMs?: number;
+  notes?: string;
+}
+
+export interface ReachList {
+  id?: number;
+  name: string;
+  hosts: string[];
+  order: number;
+}
+
+export interface StatusVendor {
+  id?: number;
+  name: string;
+  /** Statuspage base URL (https://status.example.com) or any page for link-only vendors. */
+  url: string;
+  kind: 'statuspage' | 'link';
+  order: number;
+}
+
 class BitPocketDB extends Dexie {
   favourites!: Table<Favourite, string>;
   history!: Table<HistoryEntry, number>;
@@ -135,6 +217,13 @@ class BitPocketDB extends Dexie {
   templates!: Table<MessageTemplate, number>;
   contacts!: Table<Contact, number>;
   scans!: Table<ScanRecord, number>;
+  checklists!: Table<Checklist, number>;
+  checklistTemplates!: Table<ChecklistTemplate, number>;
+  clientCards!: Table<ClientCard, number>;
+  incidents!: Table<Incident, number>;
+  speedRuns!: Table<SpeedRun, number>;
+  reachLists!: Table<ReachList, number>;
+  statusVendors!: Table<StatusVendor, number>;
 
   constructor() {
     super(DB_NAME);
@@ -150,6 +239,15 @@ class BitPocketDB extends Dexie {
       templates: '++id, order',
       contacts: '++id, order, name',
       scans: '++id, at',
+    });
+    this.version(3).stores({
+      checklists: '++id, updated',
+      checklistTemplates: '++id, order',
+      clientCards: '++id, name, updated',
+      incidents: '++id, opened',
+      speedRuns: '++id, at, site',
+      reachLists: '++id, order',
+      statusVendors: '++id, order',
     });
   }
 }
@@ -167,6 +265,13 @@ export const BACKUP_TABLES = [
   'templates',
   'contacts',
   'scans',
+  'checklists',
+  'checklistTemplates',
+  'clientCards',
+  'incidents',
+  'speedRuns',
+  'reachLists',
+  'statusVendors',
 ] as const;
 export type BackupTable = (typeof BACKUP_TABLES)[number];
 
