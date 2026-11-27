@@ -119,8 +119,7 @@ export default function ReachView() {
         ['Summary', `${sum.text}${complete ? '' : ' (stopped early)'}`],
       ],
       results: exportRows(done),
-      notes:
-        'HTTPS (TCP 443) from a web browser only. Not tested: ping/ICMP, other TCP ports, UDP (e.g. Teams media 3478-3481).',
+      notes: `HTTPS (TCP 443) from a web browser only. Not tested: ping/ICMP, other TCP ports, UDP (e.g. Teams media 3478-3481).${selected.note ? ` List note: ${selected.note}` : ''}`,
     };
   };
 

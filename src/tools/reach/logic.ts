@@ -30,7 +30,7 @@ export const BUILT_IN_LISTS: BuiltInList[] = [
     name: 'Microsoft 365 core',
     // source: https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges
     source: 'https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges',
-    note: 'SharePoint and OneDrive use <tenant>.sharepoint.com; add yours as a custom list.',
+    note: "SharePoint and OneDrive use <tenant>.sharepoint.com; add yours as a custom list. A few hosts are not yet re-checked against Microsoft's current list.",
     hosts: [
       'login.microsoftonline.com', // ID 56, Microsoft 365 Common
       'login.microsoft.com', // ID 56
@@ -50,7 +50,7 @@ export const BUILT_IN_LISTS: BuiltInList[] = [
     // source: https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges (ID 12)
     source:
       'https://learn.microsoft.com/en-us/microsoft-365/enterprise/urls-and-ip-address-ranges#microsoft-teams',
-    note: 'Teams media also needs UDP 3478–3481, which a web app cannot test.',
+    note: "Teams media also needs UDP 3478–3481, which a web app cannot test. Not yet re-checked against Microsoft's current list. Teams media also needs UDP 3478–3481, which a web app can't test.",
     hosts: [
       'teams.microsoft.com', // ID 12
       'teams.cloud.microsoft', // ID 12
@@ -65,7 +65,7 @@ export const BUILT_IN_LISTS: BuiltInList[] = [
     // source: https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm
     source:
       'https://rmm.datto.com/help/en/Content/1INTRODUCTION/Requirements/AllowListRequirements.htm',
-    note: 'Host names depend on your Datto RMM platform (Concord, Pinotage, Merlot…). Copy this list as a custom list and change the prefix if yours differs.',
+    note: "Host names depend on your Datto RMM platform (Concord, Pinotage, Merlot…). Copy this list as a custom list and change the prefix if yours differs. Unconfirmed: Concord platform host names from an unofficial copy of Datto's allowlist. Check your platform in Datto's docs.",
     hosts: [
       // verify: Concord platform names taken from a mirror of Datto's allowlist page.
       'concord.centrastage.net',
@@ -82,7 +82,7 @@ export const BUILT_IN_LISTS: BuiltInList[] = [
     name: 'Addigy',
     // source: https://support.addigy.com/hc/articles/4403549696275 (agent needs *.addigy.com on 443)
     source: 'https://support.addigy.com/hc/articles/4403549696275',
-    note: 'Addigy documents *.addigy.com on 443 for the agent; the admin console also uses port 2053 and 40000–40199, which a web app cannot test.',
+    note: 'Addigy documents *.addigy.com on 443 for the agent; the admin console also uses port 2053 and 40000–40199, which a web app cannot test. Partly confirmed: Addigy documents *.addigy.com on 443; these specific hosts come from third-party lists.',
     hosts: [
       'app.addigy.com', // verify: listed in third-party allowlists
       'prod.addigy.com', // verify
@@ -95,6 +95,7 @@ export const BUILT_IN_LISTS: BuiltInList[] = [
     name: 'INKY',
     // verify: no public INKY firewall host list found; hosts from INKY's product domains.
     source: 'https://help.inky.com/',
+    note: "Unconfirmed: INKY doesn't publish a firewall host list. These are INKY product domains, not an official allowlist.",
     hosts: [
       'www.inky.com', // verify
       'app.inkyphishfence.com', // verify
