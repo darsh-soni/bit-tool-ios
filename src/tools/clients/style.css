@@ -1,0 +1,65 @@
+/* Client quick cards */
+.clients-rule,
+.clients-warn {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 8px;
+}
+.clients-rule > svg {
+  flex: none;
+  color: var(--ok);
+}
+.clients-warn {
+  margin-top: 12px;
+  background: var(--tint-warn);
+}
+.clients-warn > svg {
+  flex: none;
+  color: var(--warn);
+}
+.clients-search {
+  padding-top: 16px;
+}
+.clients-name {
+  margin: 16px 0 0;
+}
+.clients-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+.clients-contact-actions .btn {
+  min-height: var(--tap);
+  max-width: 100%;
+}
+.clients-email {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.clients-textarea {
+  width: 100%;
+  min-height: 4.5rem;
+  resize: vertical;
+}
+.clients-sub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 0 16px;
+}
+.clients-sub .input-row {
+  padding-top: 4px;
+  padding-bottom: 8px;
+}
+.clients-form-rule {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+}
+.clients-error {
+  color: var(--fail);
+}
