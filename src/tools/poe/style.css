@@ -1,0 +1,57 @@
+/* PoE budget */
+.poe-chips {
+  padding-top: 0;
+}
+.poe-dev {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 8px 10px 16px;
+}
+.poe-dev-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.poe-dev .input {
+  min-height: 44px;
+}
+.poe-dev select.input {
+  flex: 1;
+}
+.poe-name {
+  flex: 1;
+}
+.poe-qty {
+  flex: 0 0 4.5rem;
+  width: 4.5rem;
+}
+.poe-dev-warn {
+  margin: 0;
+}
+.poe-add {
+  gap: 8px;
+  color: var(--brand);
+  font-weight: 500;
+}
+.poe-card {
+  margin-top: 16px;
+}
+.poe-meter {
+  height: 10px;
+  border-radius: 5px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.poe-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--bit-green);
+}
+.poe-meter-warn > span {
+  background: var(--bit-orange);
+}
+.poe-meter-fail > span {
+  background: var(--fail);
+}
