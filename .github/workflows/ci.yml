@@ -1,8 +1,13 @@
 name: CI
 
+# Runs on every push to a work branch, on pull requests, and is called by the deploy workflow so
+# nothing reaches GitHub Pages without passing lint, unit tests and the WebKit + Chromium e2e.
 on:
+  push:
+    branches-ignore: [main]
   pull_request:
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
