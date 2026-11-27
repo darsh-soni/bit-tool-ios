@@ -54,6 +54,51 @@ const DOMAIN =
 const EMAIL = /[\w.+-]+@([\w-]+(?:\.[\w-]+)+)/g;
 const IPV4 = /(?<![\d.])(\d{1,3}(?:\.\d{1,3}){3})(\/\d{1,2})?(?![\d.]*\d)/g;
 
+/** IPv4 literals that aren't documentation, well-known or an allowed range. */
+function badIps(src: string): string[] {
+  const out: string[] = [];
+  for (const [, ip, cidr = ''] of src.matchAll(IPV4)) {
+    if (ip!.split('.').some((o) => Number(o) > 255)) continue; // version numbers etc.
+    if (!CIDR_OK.has(ip! + cidr) && !IP_OK.some((r) => r.test(ip!))) out.push(ip! + cidr);
+  }
+  return out;
+}
+
+/** Emails and domains that aren't on the allowlists. */
+function badDomains(src: string): string[] {
+  const out: string[] = [];
+  for (const m of src.matchAll(EMAIL))
+    if (!/^(?:example\.(?:com|net|org)|contoso\.com)$/i.test(m[1]!)) out.push(m[0]);
+  for (const m of src.matchAll(DOMAIN)) {
+    const d = m[0].toLowerCase();
+    if (!DOMAIN_OK.some((r) => r.test(d))) out.push(d);
+  }
+  return out;
+}
+
+describe('content guard', () => {
+  it('catches private hosts, real-looking domains and mailboxes', () => {
+    const bad =
+      'Server 10.20.30.40, printer 192.168.1.50, gw 172.16.5.1, public 52.96.0.10, ' +
+      'portal at intranet.clientname.ca, mail jane@clientname.com';
+    expect(badIps(bad)).toEqual(['10.20.30.40', '192.168.1.50', '172.16.5.1', '52.96.0.10']);
+    expect(badDomains(bad)).toEqual([
+      'jane@clientname.com',
+      'intranet.clientname.ca',
+      'clientname.com',
+    ]);
+  });
+
+  it('allows documentation and well-known values', () => {
+    const ok =
+      'ping 192.0.2.1 / 198.51.100.7 / 203.0.113.9, mask 255.255.255.0, DNS 1.1.1.1, ' +
+      'range 10.0.0.0/8, APIPA 169.254.10.2, Windows 10.0.19045, admin.microsoft.com, ' +
+      'user@example.com, mail.example.org, tenant-admin.sharepoint.com';
+    expect(badIps(ok)).toEqual([]);
+    expect(badDomains(ok)).toEqual([]);
+  });
+});
+
 describe('Library pages', () => {
   it('index finds the pages (if any)', () => {
     expect(Array.isArray(pages)).toBe(true);
@@ -83,30 +128,11 @@ describe('Library pages', () => {
   });
 
   it.each(pages.map((p) => [p.slug, p.source]))('%s has no private IPs or hosts', (_s, src) => {
-    for (const m of src.matchAll(IPV4)) {
-      const [, ip, cidr] = m;
-      const octets = ip!.split('.').map(Number);
-      if (octets.some((o) => o > 255)) continue; // version numbers etc.
-      const ok = cidr
-        ? CIDR_OK.has(ip! + cidr) || IP_OK.some((r) => r.test(ip!))
-        : IP_OK.some((r) => r.test(ip!));
-      expect(ok, `IP ${ip}${cidr ?? ''} is not a documentation/well-known address`).toBe(true);
-    }
+    expect(badIps(src)).toEqual([]);
   });
 
   it.each(pages.map((p) => [p.slug, p.source]))('%s only names allowed domains', (_s, src) => {
-    for (const m of src.matchAll(EMAIL)) {
-      expect(m[1]!.toLowerCase(), `email ${m[0]}`).toMatch(
-        /^example\.(?:com|net|org)$|contoso\.com$/,
-      );
-    }
-    for (const m of src.matchAll(DOMAIN)) {
-      const d = m[0].toLowerCase();
-      expect(
-        DOMAIN_OK.some((r) => r.test(d)),
-        `domain ${d} is not on the allowlist`,
-      ).toBe(true);
-    }
+    expect(badDomains(src)).toEqual([]);
   });
 
   it.each(pages.map((p) => [p.slug, p.source]))('%s renders with copy buttons', (_s, src) => {
