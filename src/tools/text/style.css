@@ -1,0 +1,80 @@
+/* JSON & text tools */
+.text-input textarea.input {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: max(16px, var(--fs-subhead));
+  min-height: 9rem;
+}
+.text-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding-top: 4px;
+  padding-bottom: 0;
+}
+.text-note {
+  margin: 8px 4px 0;
+}
+.text-card {
+  margin-top: 16px;
+}
+.text-out,
+.text-err {
+  margin: 0;
+  padding: 12px 16px;
+  max-height: 24rem;
+  overflow: auto;
+  white-space: pre;
+  font-size: var(--fs-subhead);
+  line-height: 1.4;
+}
+.text-err {
+  max-height: none;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.text-diff {
+  padding: 6px 0;
+  font-size: var(--fs-footnote);
+  line-height: 1.4;
+  overflow-x: auto;
+}
+.text-diff-line {
+  display: grid;
+  grid-template-columns: 2.25rem 2.25rem 1.25rem 1fr;
+  padding: 1px 12px 1px 4px;
+}
+.text-diff-no {
+  color: var(--text-2);
+  text-align: right;
+  padding-right: 6px;
+}
+.text-diff-mark {
+  font-weight: 700;
+  text-align: center;
+}
+.text-diff-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.text-diff-add {
+  background: var(--tint-ok);
+}
+.text-diff-add .text-diff-mark {
+  color: var(--ok);
+}
+.text-diff-del {
+  background: var(--tint-fail);
+}
+.text-diff-del .text-diff-mark {
+  color: var(--fail);
+}
+.text-diff-del .text-diff-text {
+  text-decoration: line-through;
+  text-decoration-color: var(--fail);
+}
+.text-diff-gap {
+  padding: 2px 16px;
+  color: var(--text-2);
+}
