@@ -188,6 +188,12 @@ export interface SpeedRun {
   upMbps?: number;
   latencyMs?: number;
   jitterMs?: number;
+  /** Latency under load (download / upload), ms. */
+  loadedDownMs?: number;
+  loadedUpMs?: number;
+  /** Approximate data used by the run, MB. */
+  dataMB?: number;
+  plan?: 'quick' | 'full';
   notes?: string;
 }
 
