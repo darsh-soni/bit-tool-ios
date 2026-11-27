@@ -1,0 +1,20 @@
+/* IPv6 helper */
+.ipv6-bin {
+  gap: 12px;
+  min-height: 40px;
+  font-size: var(--fs-subhead);
+}
+.ipv6-hex {
+  min-width: 3rem;
+  color: var(--text-2);
+}
+.ipv6-bits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  letter-spacing: 0.02em;
+}
+.ipv6-pbit {
+  font-weight: 700;
+  color: var(--brand);
+}
