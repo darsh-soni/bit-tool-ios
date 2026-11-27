@@ -8,15 +8,17 @@ enter stays on the device.
 
 > Working name. Change it in one place: `src/app/brand.ts`.
 
-## What's in it (v0.2.0)
+## What's in it (v0.3.0)
 
-| Tab     | Tools                                                                                                                                      |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Home    | Search, Paste & detect, favourites, recent results, Quick links, Message templates, Phone directory                                        |
-| Network | My connection, DNS lookup, Mail & M365 health, WHOIS (RDAP), Subnet calculator, MAC lookup, Email header analyzer, Microsoft tenant lookup |
-| Field   | Scanner, Serial capture, Wi-Fi QR, Show screen, Ticket timer                                                                               |
-| Toolbox | Password and passphrase generators, Encoders, Time converter, GUID, Bytes & transfer time, JWT decoder, Hash, Diagnostics                  |
-| Library | Ports and protocols, Windows, Microsoft 365 and Entra, Cabling and Wi-Fi                                                                   |
+| Tab     | Tools                                                                                                                                                                                                                                                         |
+| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home    | Search, Paste & detect, favourites, recently used, recent results, Quick links, Message templates, Phone directory, Client quick cards                                                                                                                        |
+| Network | Domain overview, My connection, DNS lookup, WHOIS (RDAP), M365 tenant, DNS propagation, Certificate lookup, Mail & M365 health, Email header analyzer, Subnet calculator, MAC lookup, VLSM planner, IPv6 helper, Reachability test, Speed test, Vendor status |
+| Field   | Scanner, Serial capture, Wi-Fi QR, Photo markup, Show screen, Ticket timer, Site checklists, On-call log                                                                                                                                                      |
+| Toolbox | Password and passphrase generators, GUID, Encoders, Time converter, Bytes & transfer time, JWT decoder, Hash, RAID calculator, PoE budget, JSON & text tools, Diagnostics                                                                                     |
+| Library | Ports and protocols, Windows, Microsoft 365 and Entra, Cabling and Wi-Fi, macOS, Email codes, DHCP and VoIP, HTTP                                                                                                                                             |
+
+Backups can be exported plain or encrypted with a passphrase (Settings → Backup).
 
 Every result row copies on tap, and every tool can copy its result as a ticket note or an ITGlue
 note, or share it. Every tool except live lookups works offline.

@@ -1,7 +1,7 @@
 {
   "name": "bit-pocket",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Offline-first iPhone PWA toolkit for MSP field techs at Bercell Integrated Technologies.",
   "type": "module",
   "engines": {

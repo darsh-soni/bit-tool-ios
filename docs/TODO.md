@@ -29,9 +29,25 @@ Still open (need learn.microsoft.com access or a device):
 - Tenant: region codes AS/OC/SA/AF/USGov and sub-scopes DOD/DODCON (`src/tools/tenant/logic.ts`)
 - Headers: some SFV value wording (`src/tools/headers/logic.ts`)
 - Wi-Fi QR: does `window.print()` work in Home Screen mode (device test)
+- Reachability host lists: Datto RMM (Concord only, unofficial source), Addigy specific hosts,
+  INKY (no published list) — labelled unconfirmed in the UI (`src/tools/reach/logic.ts`)
+- Vendor status: Kaseya/Datto, Addigy, Zoom URLs and whether they're Statuspage (`src/tools/status/logic.ts`)
+- PoE device-side wattages (`src/tools/poe/logic.ts`)
+- Library: macOS settings names (13 vs 15), `softwareupdate -ia` secure-token note, NDR 5.7.134 and
+  5.7.124, Windows ignoring DHCP option 119, Opus bandwidth, PowerShell 7 redirect flags
 
-## Phase 2 (remaining, not started)
+## Phase 2 — done (v0.3.0, 2026-11-27), awaiting on-device check
 
-DNS propagation, reachability/allowlist test, speed test, VLSM planner, IPv6 helper, RAID and
-PoE budget calculators, JSON/text tools, site checklists, photo markup, client quick cards, vendor
-status board, on-call log, encrypted backups, more Library packs.
+- [x] Foundations: CI gates deploy (WebKit + Chromium e2e), encrypted backups, tab sections,
+      Recently used, Diagnostics probes for new services, storage v3, verify-list fixes
+- [x] Network: overview, propagation, reach, certs, speed, vlsm, ipv6, status
+- [x] Calculators and text: raid, poe, text
+- [x] Field/workflow: checklists, markup, clients, oncall
+- [x] Library: macOS, Email codes, DHCP and VoIP, HTTP
+- [ ] User: Diagnostics on the iPhone (Quad9, AdGuard, crt.sh, status feeds, speed test), confirm
+      Datto RMM platform, vendor list for status board
+
+## Phase 3 (from the brief, not started)
+
+Patch panel and port map, bubble level and compass, UPS runtime, cron and regex helpers, team notes
+in the Library, a full accessibility pass.

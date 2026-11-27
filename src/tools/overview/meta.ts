@@ -12,7 +12,7 @@ const meta: ToolMeta = {
   phase: 2,
   detects: ['domain', 'email'],
   input: 'd',
-  order: 9,
+  order: 0,
   section: 'Lookups',
 };
 

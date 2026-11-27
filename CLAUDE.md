@@ -72,10 +72,11 @@ e2e/          Playwright smoke tests
 
 ## Status
 
-- **Phase 1 done (v0.2.0, 2026-11-27)**, plus jwt/hash/headers/tenant pulled forward from Phase 2.
-  27 tools, 4 Library packs. Awaiting the user's on-device check. Facts to verify: `docs/TODO.md`.
+- **Phase 2 done (v0.3.0, 2026-11-27)**: 40 tools, 8 Library packs, encrypted backups, CI gates deploy.
+  Awaiting on-device check. Facts to verify and Phase 3 list: `docs/TODO.md`; plan: `docs/PHASE2.md`.
 - Shared hooks: `useParam` (app/params.ts), `useAsync` (app/lookup.ts), `ExportButton`, `ProviderLine`
-  /`LookupError`/`Loading` (ui), `showHandoff` (app/handoff.ts), `useLive` (tools/scan/useLive.ts).
+  /`LookupError`/`Loading` (ui), `showHandoff` (app/handoff.ts), `useLive` (app/useLive.ts).
+- Tools have an optional `section` (tab grouping). Storage is at schema v3 (`src/lib/storage.ts`).
 - Secrets (passwords, tokens, headers, hash text) are read from `q` once then stripped from the URL.
 - Gotchas: worktrees under `.claude/worktrees/` are ignored by git/ESLint/Prettier; WebKit can't be
   downloaded in the cloud sandbox (use `PW_CHROMIUM_PATH`); `npm audit` flags glob/minimatch inside
