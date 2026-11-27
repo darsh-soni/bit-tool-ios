@@ -10,6 +10,13 @@ describe('search', () => {
     expect(search('barc')[0]?.id).toBe('tool:scan');
   });
 
+  it('finds Library pages and jumps to matching headings', () => {
+    const hits = search('poe');
+    expect(hits.some((h) => h.type === 'library')).toBe(true);
+    const section = hits.find((h) => h.href.includes('?h='));
+    expect(section?.href).toMatch(/^#\/library\/[\w/-]+\?h=[a-z0-9-]+$/);
+  });
+
   it('returns nothing for blank queries', () => {
     expect(search('  ')).toEqual([]);
   });

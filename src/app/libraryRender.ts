@@ -6,6 +6,9 @@
  * gets a "Copy code" button (wired up by LibraryPage with event delegation).
  */
 import { Marked, type Tokens } from 'marked';
+import { slugify, plainHeading as plain } from '../lib/slug';
+
+export { slugify };
 
 export interface RenderedHeading {
   id: string;
@@ -26,30 +29,6 @@ const ESC: Record<string, string> = {
   "'": '&#39;',
 };
 export const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ESC[c]!);
-
-/** "Event IDs (Security log)" -> "event-ids-security-log". */
-export function slugify(text: string): string {
-  return (
-    text
-      .toLowerCase()
-      .normalize('NFKD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/<[^>]*>/g, '')
-      .replace(/&[a-z]+;|&#\d+;/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'section'
-  );
-}
-
-/** Plain text of a heading's Markdown source (no emphasis or code markers). */
-function plain(md: string): string {
-  return md
-    .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/`([^`]*)`/g, '$1')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/[*_~]/g, '')
-    .trim();
-}
 
 const SAFE_HREF = /^(?:https?:|mailto:|tel:|#\/)/i;
 

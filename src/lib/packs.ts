@@ -3,6 +3,7 @@
  * ("bitpocket-packs", the same cache the service worker serves them from, CacheFirst).
  */
 import zxingWasmUrl from 'zxing-wasm/reader/zxing_reader.wasm?url';
+import zxingWriterUrl from 'zxing-wasm/writer/zxing_writer.wasm?url';
 
 export const PACK_CACHE = 'bitpocket-packs';
 
@@ -32,6 +33,12 @@ export const PACKS: Pack[] = [
     name: 'Scanner engine',
     detail: 'zxing-wasm barcode decoder',
     url: zxingWasmUrl,
+  },
+  {
+    id: 'qr-writer',
+    name: 'QR code maker',
+    detail: 'zxing-wasm writer for Wi-Fi QR signs',
+    url: zxingWriterUrl,
   },
   OUI_PACK,
 ];

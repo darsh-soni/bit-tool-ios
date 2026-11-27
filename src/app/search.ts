@@ -2,6 +2,7 @@
 import MiniSearch from 'minisearch';
 import libraryIndex from 'virtual:library-index';
 import { TOOLS } from './registry';
+import { plainHeading, slugify } from '../lib/slug';
 
 export interface SearchHit {
   type: 'tool' | 'library';
@@ -36,6 +37,29 @@ function index(): MiniSearch<Doc> {
       available: t.available,
       text: t.aliases.join(' '),
     })),
+    // Each heading is its own hit that jumps straight to that section.
+    ...libraryIndex.flatMap((p) => {
+      const used = new Map<string, number>();
+      return p.headings.flatMap((h) => {
+        const text = plainHeading(h);
+        const base = slugify(text);
+        const n = used.get(base) ?? 0;
+        used.set(base, n + 1);
+        const hid = n ? `${base}-${n + 1}` : base;
+        if (text === p.title) return [];
+        return [
+          {
+            type: 'library' as const,
+            id: `lib:${p.slug}#${hid}`,
+            title: text,
+            summary: p.title,
+            href: `#/library/${p.slug}?h=${hid}`,
+            available: true,
+            text: p.tags.join(' '),
+          },
+        ];
+      });
+    }),
     ...libraryIndex.map((p) => ({
       type: 'library' as const,
       id: `lib:${p.slug}`,
